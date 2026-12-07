@@ -65,6 +65,8 @@ h1{margin:0;font-size:40px;line-height:1.02;font-weight:800;letter-spacing:-.025
 /* ---------- distribución ---------- */
 .wrap{max-width:1320px;margin:0 auto;padding:28px 28px 56px;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:36px;align-items:start}
 @media (max-width:1000px){.wrap{grid-template-columns:1fr;gap:26px;padding:20px 16px 48px}}
+.histo-box{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.histo-box > .sublabel:first-child{margin-top:0;color:var(--ink-2);font-weight:600}
 
 /* ---------- formulario ---------- */
 .group{margin-bottom:34px}
@@ -130,6 +132,7 @@ details.more ul{margin:0;padding-left:18px}
 .cat.c4X{background:#EFB1A9;color:#7D1B12}
 .cat.cS{background:#DCEAF3;color:#2D6F99}
 .cat.cnone{background:#F1F4F5;color:var(--muted)}
+.cat.cmal{background:#7D1B12;color:#fff}
 
 /* ---------- hallazgos (tarjetas) ---------- */
 .nod{background:var(--surface);border:1px solid var(--line-soft);border-radius:8px;padding:14px 18px 18px;margin-bottom:12px}
@@ -153,6 +156,7 @@ svg.map{display:block;width:100%;height:auto;-webkit-user-select:none;user-selec
 .orient{font-family:var(--sans);font-size:11.5px;fill:#6F838C}
 .mk circle{stroke:#0F171C;stroke-width:2}
 .mk text{font-family:var(--mono);font-size:12px;font-weight:700;fill:#0F171C}
+.mk.malig text{fill:#FFFFFF}
 .visor-read{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;border-top:1px solid var(--visor-line);margin:6px 6px 0;padding-top:10px;font-size:14.5px;color:#E6EDF0}
 .visor-read dt{color:var(--visor-text)}
 .visor-read dd{margin:0}
@@ -173,6 +177,7 @@ svg.map{display:block;width:100%;height:auto;-webkit-user-select:none;user-selec
 .cb-code .seg.k3{color:#F2CF5B}.cb-code .seg.k4A{color:#F5A55C}.cb-code .seg.k4B{color:#F28374}.cb-code .seg.k4X{color:#F07A6C}
 .cb-code .seg.mod{color:#7DBDE6;margin-left:.08em}
 .cb-wait{display:block;font-family:var(--sans);font-size:18px;font-weight:600;color:#C8D4D9;line-height:1.35;padding:8px 0 4px}
+.cb-malig{display:block;font-family:var(--sans);font-size:24px;font-weight:700;color:#F5A096;line-height:1.25;padding:6px 0 2px}
 .cb-meaning{margin:2px 0 0;font-size:15px;color:#DCE4E8;min-height:1.5em}
 .cb-parts{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--visor-line)}
 .cb-parts div{min-width:0}
@@ -373,6 +378,7 @@ footer.legal .editor span{display:block;font-weight:400;font-size:13px;color:var
           <span><i style="background:#F2CF5B"></i>3</span>
           <span><i style="background:#F5A55C"></i>4A</span>
           <span><i style="background:#F28374"></i>4B y 4X</span>
+          <span><i style="background:#B42318"></i>Malignidad confirmada</span>
           <span><i style="background:#9FB1B9"></i>Sin categoría o pendiente</span>
         </div>
         <p class="key">LSD, LM y LID: lóbulos superior, medio e inferior derechos. LSI y LII: lóbulos superior e inferior izquierdos. Esquema frontal orientativo.</p>
@@ -389,6 +395,7 @@ footer.legal .editor span{display:block;font-weight:400;font-size:13px;color:var
           <li><b>Yuxtapleural:</b> perifisural, de pleura costal, perimediastínico o peridiafragmático; es categoría 2 si es sólido, liso, ovalado, lentiforme o triangular y mide menos de 10 mm.</li>
           <li><b>Quiste atípico:</b> unilocular con pared de 2 mm o más (uniforme, asimétrica o nodular) o multilocular. El de pared delgada no se clasifica. Si predomina la pared, se maneja como nódulo sólido.</li>
           <li><b>Manejo escalonado:</b> 4A estable o menor a los 3 meses pasa a 3; 3 estable o menor a los 6 meses pasa a 2; 4B con benignidad demostrada pasa a 2. No se aplica a los nódulos de vía aérea.</li>
+          <li><b>Correlación histopatológica:</b> es opcional y no se necesita para asignar la categoría. Con resultado benigno, el hallazgo pasa a categoría 2. Con malignidad confirmada, el paciente sale del tamizaje: no se asigna categoría Lung-RADS y sigue la estadificación con la clasificación TNM (tumor, ganglio y metástasis), 9.ª edición. Un resultado no diagnóstico no cambia la categoría por imagen.</li>
         </ul>
       </details>
     </section>
@@ -507,10 +514,11 @@ footer.legal .editor span{display:block;font-weight:400;font-size:13px;color:var
       </ul>
     </div>
     <div class="ref">
-      <h3>Quistes, infección y S</h3>
+      <h3>Quistes, infección, histopatología y S</h3>
       <ul>
         <li><b>Quiste atípico:</b> pared gruesa con crecimiento del componente quístico, 3; pared gruesa, multilocular o que se vuelve multilocular, 4A; aumento de la pared, crecimiento multilocular o más loculaciones u opacidad, 4B.</li>
         <li><b>Infección o inflamación:</b> consolidación, más de 6 nódulos nuevos o nódulo de 8 mm o más de aparición rápida: 0 con TCBD en 1–3 meses.</li>
+        <li><b>Histopatología:</b> benigno demostrado, 2; malignidad confirmada, sale del tamizaje y se estadifica (TNM 9.ª edición); no diagnóstico, se mantiene la categoría por imagen.</li>
         <li><b>S:</b> por ejemplo, calcio coronario moderado o grave, aneurisma aórtico o masa extrapulmonar.</li>
       </ul>
     </div>
@@ -616,9 +624,21 @@ function solidCat(f, d, r){
   return solidBase(d);
 }
 
+/* ¿admite correlación histopatológica? (nódulos y lesiones clasificables, no los calcificados ni los resueltos) */
+function histoApplies(f){
+  return !!f.type && f.type!=="benigno" && f.evol!=="resuelto"
+    && !(f.type==="via" && (f.viaAspect || "nodulo")!=="nodulo")
+    && !(f.type==="quiste" && f.qtype==="delgada");
+}
+const NOTE_HB = "Etiología benigna demostrada por histopatología: categoría 2 y regreso al tamizaje anual.";
+const NOTE_HB_DISC = "Si la imagen es discordante con el resultado benigno (crecimiento o rasgos sospechosos), considera repetir la toma de muestra o la valoración quirúrgica.";
+const NOTE_HM = "Malignidad confirmada: el paciente sale del tamizaje y no se asigna categoría Lung-RADS; los estudios siguientes son de estadificación y tratamiento.";
+const NOTE_HN = "Resultado no diagnóstico: no descarta malignidad. Se mantiene la categoría por imagen y conviene continuar la evaluación (nueva toma de muestra o valoración quirúrgica).";
+
 /* clasifica un hallazgo; devuelve la categoría y banderas para el manejo */
 function classify(f){
-  const r = {cat:null, exclude:false, pending:false, provisional:false, zero:false, pet8:false, slow:false, airway4B:false, notes:[], d:null, s:null};
+  const r = {cat:null, exclude:false, pending:false, provisional:false, zero:false, pet8:false, slow:false, airway4B:false,
+    histoBenign:false, malignant:false, nodx:false, notes:[], d:null, s:null};
   const d = meanD(pos(f.la), pos(f.sa));
   const s = meanD(pos(f.sla), pos(f.ssa));
   r.d = d; r.s = s;
@@ -710,6 +730,22 @@ function classify(f){
     if(r.cat==="3" || r.cat==="4A" || r.cat==="4B") r.cat = "4X";
     else r.notes.push("La categoría 4X solo se asigna a hallazgos de categoría 3 o 4: revisa el tamaño o el tipo del hallazgo.");
   }
+
+  /* correlación histopatológica (opcional): la categoría por imagen no depende de ella */
+  if(f.histo && histoApplies(f) && !r.exclude){
+    if(f.histo==="benigno"){
+      r.cat = "2"; r.pending = false; r.zero = false; r.provisional = false; r.histoBenign = true;
+      r.notes = r.notes.filter(n=>n!==NOTE_PREV && n!==NOTE_EVOL);
+      r.notes.push(NOTE_HB);
+      if((f.x4 && f.x4.length) || f.evol==="crece" || f.evol==="lento") r.notes.push(NOTE_HB_DISC);
+    } else if(f.histo==="maligno"){
+      r.malignant = true;
+      r.notes.push(NOTE_HM);
+    } else if(f.histo==="nodx"){
+      r.nodx = true;
+      r.notes.push(NOTE_HN);
+    }
+  }
   return r;
 }
 
@@ -741,12 +777,18 @@ function evaluate(st){
   if(infz && cat==="0") zero.push("inf");
   const det = cat && cat!=="0" ? active.filter(x=>x.r.cat===cat) : [];
   const sMod = sPresent(st);
-  return {cat:cat, items:items, active:active, zero:zero, det:det, sMod:sMod, pending:pending, infOverride:infOverride, top:top};
+  /* con malignidad confirmada el paciente sale del tamizaje: no hay categoría Lung-RADS */
+  const malig = items.filter(x=>x.r.malignant);
+  if(malig.length){
+    return {cat:null, malignant:true, malig:malig, items:items, active:active, zero:[], det:[], sMod:sMod, pending:pending, infOverride:false, top:top};
+  }
+  return {cat:cat, malignant:false, malig:[], items:items, active:active, zero:zero, det:det, sMod:sMod, pending:pending, infOverride:infOverride, top:top};
 }
 function sPresent(st){
   return (st.sfind && st.sfind.length>0) || (!!st.cac && st.cacS===true);
 }
 function codeString(E){
+  if(E.malignant) return "Sin categoría Lung-RADS: malignidad confirmada";
   if(!E.cat) return "";
   return "Lung-RADS " + E.cat + (E.sMod ? "S" : "");
 }
@@ -779,6 +821,14 @@ function fmtIso(iso){
 function nextStep(E, st){
   const c = E.cat;
   const out = {short:"", text:"", date:""};
+  if(E.malignant){
+    const meta = E.malig.length>0 && E.malig.every(x=>x.f.hdx==="meta");
+    out.short = meta ? "Estudio del tumor primario" : "Estadificación TNM 9.ª edición";
+    out.text = meta
+      ? "Completar el estudio del tumor primario y la valoración oncológica; con malignidad confirmada, el paciente sale del programa de tamizaje."
+      : "Estadificación con la 9.ª edición de la clasificación TNM (tumor, ganglio y metástasis) y valoración por el equipo multidisciplinario de oncología torácica; con cáncer confirmado, el paciente sale del programa de tamizaje.";
+    return out;
+  }
   if(!c) return out;
   const d = m=>fmtDate(addMonths(st.fecha, m));
   if(c==="0"){
@@ -801,12 +851,14 @@ function nextStep(E, st){
     out.date = d(3); out.short = "TCBD en 3 meses";
     out.text = "TCBD en 3 meses" + (out.date ? " (aprox. " + out.date + ")" : "") + ".";
     if(E.det.some(x=>x.r.pet8)) out.text += " Puede considerarse PET/TC por nódulo o componente sólido de 8 mm o más.";
+    if(E.det.some(x=>x.r.nodx)) out.text += " Con resultado histopatológico no diagnóstico, considerar nueva toma de muestra o valoración quirúrgica.";
     return out;
   }
   out.short = "Evaluación diagnóstica";
   out.text = "Evaluación diagnóstica según la valoración clínica, la preferencia del paciente y la probabilidad de malignidad: TC de tórax diagnóstica con o sin contraste, PET/TC si hay nódulo o componente sólido de 8 mm o más, muestreo tisular y/o referencia para evaluación clínica.";
   if(E.det.some(x=>x.r.airway4B)) out.text += " Para el nódulo de vía aérea persistente, la evaluación clínica suele incluir broncoscopia.";
   if(E.det.some(x=>x.r.slow)) out.text += " En los nódulos de crecimiento lento la PET/TC puede ser negativa: considerar biopsia, si es factible, o evaluación quirúrgica.";
+  if(E.det.some(x=>x.r.nodx)) out.text += " Con resultado histopatológico no diagnóstico, considerar nueva toma de muestra o valoración quirúrgica.";
   return out;
 }
 
@@ -862,6 +914,14 @@ const SFIND = [["aorta","Dilatación o aneurisma aórtico"],["tiroides","Nódulo
 const SFIND_TEXT = {aorta:"dilatación o aneurisma aórtico", tiroides:"nódulo tiroideo", suprarrenal:"lesión suprarrenal", renal:"lesión renal indeterminada", hepatica:"lesión hepática indeterminada", mediastino:"masa o adenopatía mediastínica", ila:"anormalidades pulmonares intersticiales", derrame:"derrame pleural o pericárdico", oseo:"lesión ósea o fractura vertebral", mama:"lesión mamaria", otro:"otro hallazgo significativo"};
 const CAT_HEX = {"1":"#7FD3A0", "2":"#7FD3A0", "3":"#F2CF5B", "4A":"#F5A55C", "4B":"#F28374", "4X":"#F28374"};
 const MAX_NOD = 6;
+const HISTO = [["benigno","Benigno"],["maligno","Maligno"],["nodx","No diagnóstico","muestra insuficiente o no concluyente"]];
+const HMET = [["tc","Biopsia percutánea guiada por TC"],["bronco","Broncoscopia"],["ebus","EBUS","ultrasonido endobronquial"],["cirugia","Resección quirúrgica"],["cito","Citología"]];
+const HMET_TEXT = {tc:"biopsia percutánea guiada por TC", bronco:"broncoscopia", ebus:"ultrasonido endobronquial (EBUS)", cirugia:"resección quirúrgica", cito:"citología"};
+const HDX_B = [["granuloma","Granuloma"],["hamartoma","Hamartoma"],["infla","Proceso infeccioso o inflamatorio"],["cicatriz","Cicatriz o fibrosis"],["ganglio","Ganglio intrapulmonar"],["otro","Otro"]];
+const HDX_M = [["adeno","Adenocarcinoma"],["epid","Carcinoma epidermoide"],["microc","Carcinoma de células pequeñas"],["carcinoide","Tumor carcinoide"],["meta","Metástasis"],["otro","Otro"]];
+const HDX_TEXT = {granuloma:"granuloma", hamartoma:"hamartoma", infla:"proceso infeccioso o inflamatorio", cicatriz:"cicatriz o fibrosis", ganglio:"ganglio intrapulmonar",
+  adeno:"adenocarcinoma", epid:"carcinoma epidermoide", microc:"carcinoma de células pequeñas", carcinoide:"tumor carcinoide", meta:"metástasis"};
+const HDET_PH = {benigno:"p. ej., granuloma necrosante", maligno:"p. ej., patrón lepídico predominante", nodx:"p. ej., muestra insuficiente"};
 
 /* ============================================================
    Estado
@@ -871,7 +931,7 @@ function newFinding(){
   NID += 1;
   return {id:NID, type:"", lobe:"", loc:"", evol: S && S.ronda==="basal" ? "basal" : "", la:"", sa:"", sla:"", ssa:"", vol:"",
     grow:"solido", prev:"", benignProven:false, x4:[], x4other:"", benign:"", via:"", viaAspect:"nodulo", tubCat:"2", obst:false,
-    qtype:"", qchange:"", wall:""};
+    qtype:"", qchange:"", wall:"", histo:"", hmet:"", hdx:"", hdet:"", hfecha:""};
 }
 function todayIso(){
   const t = new Date();
@@ -940,6 +1000,27 @@ function x4Text(f){
   if(f.x4.includes("otro")) t.push(clean(f.x4other) || "otros rasgos sospechosos");
   return t;
 }
+/* diagnóstico, método y fecha del resultado histopatológico */
+function histoDx(f){
+  const det = clean(f.hdet);
+  if(f.histo==="nodx") return det;
+  const base = (f.hdx && f.hdx!=="otro") ? HDX_TEXT[f.hdx] : "";
+  if(base && det) return base + ", " + det;
+  return base || det;
+}
+function histoBits(f){
+  return [histoDx(f), HMET_TEXT[f.hmet] || "", fmtIso(f.hfecha)].filter(Boolean);
+}
+function histoText(f){
+  const res = f.histo==="benigno" ? "resultado benigno" : f.histo==="maligno" ? "resultado maligno" : "resultado no diagnóstico";
+  const dx = histoDx(f);
+  const extra = [HMET_TEXT[f.hmet] || "", fmtIso(f.hfecha)].filter(Boolean);
+  return res + (dx ? ", " + dx : "") + (extra.length ? " (" + extra.join(", ") + ")" : "");
+}
+function histoSection(E){
+  const p = E.items.filter(x=>x.f.histo && histoApplies(x.f)).map(x=>"Hallazgo " + (x.i+1) + ": " + histoText(x.f) + ".");
+  return p.join(" ");
+}
 function findingSentence(f, i, r){
   const n = "Hallazgo " + (i+1) + ": ";
   if(f.evol==="resuelto" && f.type!=="benigno") return n + "resolución del " + typeNoun(f) + " previamente descrito" + locText(f) + ".";
@@ -974,7 +1055,9 @@ function findingSentence(f, i, r){
   const x = x4Text(f);
   if(x.length) s += ", con " + joinY(x);
   s = n + cap(s) + ".";
-  if(r.cat) s += " Corresponde a categoría " + r.cat + ".";
+  if(r.malignant) s += " Malignidad confirmada por histopatología: no se asigna categoría Lung-RADS.";
+  else if(r.histoBenign) s += " Corresponde a categoría 2 por etiología benigna demostrada por histopatología.";
+  else if(r.cat) s += " Corresponde a categoría " + r.cat + (r.nodx ? " (resultado histopatológico no diagnóstico)" : "") + ".";
   else if(r.zero) s += " Corresponde a categoría 0.";
   else if(r.exclude) s += " No se clasifica con Lung-RADS.";
   return s;
@@ -993,6 +1076,8 @@ function detShort(x){
   if(LOBE_TEXT[f.lobe]) s += " en " + LOBE_TEXT[f.lobe];
   const xx = x4Text(f);
   if(xx.length) s += ", con " + joinY(xx);
+  if(r.histoBenign){ const dx = histoDx(f); s += ", con etiología benigna demostrada por histopatología" + (dx ? " (" + dx + ")" : ""); }
+  else if(r.nodx) s += ", con resultado histopatológico no diagnóstico";
   return s;
 }
 function zeroText(E){
@@ -1033,7 +1118,7 @@ function compText(){
 }
 function nodulesText(E){
   if(!S.findings.length) return "Sin nódulos pulmonares.";
-  const parts = E.items.map(x=>x.r.pending ? "" : findingSentence(x.f, x.i, x.r)).filter(Boolean);
+  const parts = E.items.map(x=>(x.r.pending && !x.r.malignant) ? "" : findingSentence(x.f, x.i, x.r)).filter(Boolean);
   return parts.length ? parts.join(" ") : "Hallazgos pendientes de completar.";
 }
 function lungOtherText(){
@@ -1060,16 +1145,35 @@ function extraText(){
   if(o) p.push(cap(o) + (/[.!?…]$/.test(o) ? "" : "."));
   return p.join(" ");
 }
-function sImpression(){
+function sImpression(sinCategoria){
   const p = [];
   if(S.cac && S.cac!=="ninguno" && S.cacS) p.push("calcificación arterial coronaria " + CAC_ADJ[S.cac] + ": se sugiere evaluar los factores de riesgo cardiovascular");
   if(S.sfind.length){
     const d = clean(S.sdesc);
     p.push(joinY(S.sfind.map(k=>SFIND_TEXT[k])) + (d ? " (" + d + ")" : ""));
   }
-  return p.length ? "Modificador S: " + p.join("; ") + "." : "";
+  if(!p.length) return "";
+  return (sinCategoria ? "Otros hallazgos significativos: " : "Modificador S: ") + p.join("; ") + ".";
+}
+function lowerFirst(t){
+  return /^[A-ZÁÉÍÓÚ][a-záéíóúñ]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t;
+}
+function meaningText(E){
+  if(E.malignant) return "Malignidad confirmada por histopatología: el paciente sale del tamizaje y los estudios siguientes son de estadificación y tratamiento.";
+  if(!E.cat) return "";
+  return cap(DESC[E.cat]) + (E.sMod ? ", con hallazgo significativo no relacionado con cáncer de pulmón (S)." : ".");
+}
+function malignImpression(E){
+  const step = nextStep(E, S);
+  const who = E.malig.map(x=>{ const b = histoBits(x.f); return "el hallazgo " + (x.i+1) + (b.length ? " (" + b.join("; ") + ")" : ""); });
+  let s = "Sin categoría Lung-RADS: malignidad confirmada por histopatología en " + joinY(who) + ".";
+  s += " Recomendación: " + lowerFirst(step.text);
+  const si = sImpression(true);
+  if(si) s += " " + si;
+  return s;
 }
 function impressionText(E){
+  if(E.malignant) return malignImpression(E);
   if(!E.cat) return "";
   const step = nextStep(E, S);
   let s = codeString(E) + " — " + DESC[E.cat] + ".";
@@ -1078,8 +1182,7 @@ function impressionText(E){
   else if(E.cat==="1") s += " Sin nódulos pulmonares sospechosos.";
   else if(E.cat==="2" && S.tib) s += " Nódulos en árbol en brote de aspecto infeccioso o inflamatorio.";
   if(E.infOverride) s += " Hay además hallazgos de probable origen infeccioso o inflamatorio.";
-  const rec = /^[A-ZÁÉÍÓÚ][a-záéíóúñ]/.test(step.text) ? step.text.charAt(0).toLowerCase() + step.text.slice(1) : step.text;
-  s += " Recomendación: " + rec;
+  s += " Recomendación: " + lowerFirst(step.text);
   const si = sImpression();
   if(si) s += " " + si;
   return s;
@@ -1120,6 +1223,7 @@ function buildReport(){
   const c = compText(); if(c) f.push({h:"Comparación", t:c});
   if(S.incompleto) f.push({h:"Calidad", t:"Valoración incompleta del parénquima pulmonar" + (clean(S.incdesc) ? ": " + clean(S.incdesc) : "") + "."});
   f.push({h:"Nódulos pulmonares", t:nodulesText(E)});
+  const hi = histoSection(E); if(hi) f.push({h:"Correlación histopatológica", t:hi});
   if(S.inf.length) f.push({h:"Hallazgos infecciosos o inflamatorios", t:cap(joinY(S.inf.map(k=>INF_TEXT[k]))) + (clean(S.infdesc) ? ": " + clean(S.infdesc) : "") + "."});
   const lo = lungOtherText(); if(lo) f.push({h:"Otros hallazgos pulmonares", t:lo});
   const ex = extraText(); if(ex) f.push({h:"Corazón, mediastino y otros", t:ex});
@@ -1168,7 +1272,8 @@ function markers(E){
     const list = by[l], z = ZONE[l], n = list.length;
     list.forEach((x, k)=>{
       const dx = (k - (n-1)/2) * 30;
-      out.push({x:z[0] + dx, y:z[1] + 22, n:x.i + 1, fill: x.r.exclude || x.r.pending || (!x.r.cat && !x.r.zero) ? "#9FB1B9" : x.r.zero ? "#AEBBC1" : CAT_HEX[x.r.cat]});
+      out.push({x:z[0] + dx, y:z[1] + 22, n:x.i + 1, malig:x.r.malignant,
+        fill: x.r.malignant ? "#B42318" : x.r.exclude || x.r.pending || (!x.r.cat && !x.r.zero) ? "#9FB1B9" : x.r.zero ? "#AEBBC1" : CAT_HEX[x.r.cat]});
     });
   });
   return out;
@@ -1189,14 +1294,16 @@ function renderMap(E){
   const g = $("map-mk");
   g.innerHTML = "";
   markers(E).forEach(m=>{
-    const G = svgEl("g", {class:"mk"}, g);
+    const G = svgEl("g", {class: m.malig ? "mk malig" : "mk"}, g);
     svgEl("circle", {cx:m.x, cy:m.y, r:13, fill:m.fill}, G);
     svgEl("text", {x:m.x, y:m.y + 4.3, "text-anchor":"middle"}, G).textContent = String(m.n);
   });
   const n = S.findings.length;
   $("v-count").textContent = n ? n + (n===1 ? " hallazgo" : " hallazgos") : "Sin hallazgos";
   let h = "";
-  if(E.det.length){
+  if(E.malignant){
+    h += "<dt>Determinante</dt><dd>" + esc("Malignidad confirmada: " + E.malig.map(x=>"hallazgo " + (x.i+1)).join(", ")) + "</dd>";
+  } else if(E.det.length){
     h += "<dt>Determinante</dt><dd>" + esc(E.det.map(x=>"Hallazgo " + (x.i+1) + " (" + x.r.cat + ")").join(", ")) + "</dd>";
   } else if(E.cat==="0"){
     h += "<dt>Determinante</dt><dd>Condición de categoría 0</dd>";
@@ -1283,6 +1390,13 @@ function nodCard(f, i){
     + '<label class="switch" id="' + p + 'bp-w" hidden><input type="checkbox" id="' + p + 'bp"> Etiología benigna demostrada tras la evaluación diagnóstica</label></div>'
     + '<div id="' + p + 'x4-w"><span class="sublabel">Rasgos que aumentan la sospecha (4X)</span><div class="chips small" id="' + p + 'x4"></div>'
     + '<div class="row spaced" id="' + p + 'x4o-w" hidden><label class="sub full"><span>Otro rasgo</span><input type="text" id="' + p + 'x4o" autocomplete="off" placeholder="p. ej., derrame pleural ipsilateral nuevo"></label></div></div>'
+    + '<div class="histo-box" id="' + p + 'histo-w" hidden><span class="sublabel">Resultado histopatológico <span class="opt">opcional; no se necesita para asignar la categoría</span></span>'
+    + '<div class="chips small" id="' + p + 'histo"></div>'
+    + '<div id="' + p + 'hdet-w" hidden><span class="sublabel">Método</span><div class="chips small" id="' + p + 'hmet"></div>'
+    + '<div id="' + p + 'hdxb-w" hidden><span class="sublabel">Diagnóstico</span><div class="chips small" id="' + p + 'hdxb"></div></div>'
+    + '<div id="' + p + 'hdxm-w" hidden><span class="sublabel">Diagnóstico</span><div class="chips small" id="' + p + 'hdxm"></div></div>'
+    + '<div class="row spaced"><label class="sub"><span id="' + p + 'hdet-l">Detalle <span class="opt">opcional</span></span><input type="text" id="' + p + 'hdet" autocomplete="off" placeholder="p. ej., granuloma necrosante"></label>'
+    + '<label class="sub"><span>Fecha del resultado <span class="opt">opcional</span></span><input type="date" id="' + p + 'hfecha"></label></div></div></div>'
     + '<div class="readout" id="' + p + 'read"></div>'
     + '<div class="note" id="' + p + 'note" hidden></div>';
   return div;
@@ -1307,7 +1421,11 @@ function wireCard(f){
   chipSet(p+"grow", p+"grow", GROW, "radio", v=>g("grow")()===v, (v,on)=>{ if(on) F(id).grow = v; }, false);
   chipSet(p+"prev", p+"prev", PREV, "radio", v=>g("prev")()===v, (v,on)=>{ const x = F(id); x.prev = on ? v : ""; if(x.prev!=="4B") x.benignProven = false; }, true);
   chipSet(p+"x4", p+"x4", X4, "checkbox", v=>(F(id) ? F(id).x4.includes(v) : false), (v,on)=>toggleIn(F(id).x4, v, on));
-  [["la","la"],["sa","sa"],["vol","vol"],["sla","sla"],["ssa","ssa"],["loc","loc"],["wall","wall"],["x4o","x4other"]].forEach(([k, key])=>{
+  chipSet(p+"histo", p+"histo", HISTO, "radio", v=>g("histo")()===v, (v,on)=>{ const x = F(id); x.histo = on ? v : ""; x.hdx = ""; }, true);
+  chipSet(p+"hmet", p+"hmet", HMET, "radio", v=>g("hmet")()===v, (v,on)=>{ F(id).hmet = on ? v : ""; }, true);
+  chipSet(p+"hdxb", p+"hdxb", HDX_B, "radio", v=>g("hdx")()===v, (v,on)=>{ F(id).hdx = on ? v : ""; }, true);
+  chipSet(p+"hdxm", p+"hdxm", HDX_M, "radio", v=>g("hdx")()===v, (v,on)=>{ F(id).hdx = on ? v : ""; }, true);
+  [["la","la"],["sa","sa"],["vol","vol"],["sla","sla"],["ssa","ssa"],["loc","loc"],["wall","wall"],["x4o","x4other"],["hdet","hdet"],["hfecha","hfecha"]].forEach(([k, key])=>{
     const el = $(p+k);
     el.value = f[key];
     el.addEventListener("input", ()=>{ const x = F(id); if(!x) return; x[key] = el.value; render(); });
@@ -1363,17 +1481,24 @@ function renderCards(E){
     $(p+"bp").checked = !!f.benignProven;
     $(p+"x4-w").hidden = !t || t==="benigno" || (t==="via" && f.viaAspect!=="nodulo") || (t==="quiste" && f.qtype==="delgada");
     $(p+"x4o-w").hidden = !f.x4.includes("otro");
+    const hOk = histoApplies(f);
+    $(p+"histo-w").hidden = !hOk;
+    $(p+"hdet-w").hidden = !(hOk && f.histo);
+    $(p+"hdxb-w").hidden = f.histo!=="benigno";
+    $(p+"hdxm-w").hidden = f.histo!=="maligno";
+    $(p+"hdet").placeholder = HDET_PH[f.histo] || "";
     $(p+"la-l").textContent = t==="parcial" ? "Eje largo total (mm)" : t==="quiste" ? "Eje largo del quiste (mm)" : "Eje largo (mm)";
     $(p+"sa-l").textContent = t==="parcial" ? "Eje corto total (mm)" : t==="quiste" ? "Eje corto del quiste (mm)" : "Eje corto (mm)";
 
     const badge = $(p+"cat");
-    const k = r.exclude ? "none" : r.zero ? "0" : (r.cat || "none");
+    const k = r.malignant ? "mal" : r.exclude ? "none" : r.zero ? "0" : (r.cat || "none");
     badge.className = "cat c" + k;
-    badge.textContent = r.exclude ? "No aplica" : r.zero ? "0" : (r.cat || "—");
+    badge.textContent = r.malignant ? "Maligno" : r.exclude ? "No aplica" : r.zero ? "0" : (r.cat || "—");
 
     const rd = $(p+"read");
     let txt = "";
     if(!t) txt = "Elige el tipo de hallazgo.";
+    else if(r.malignant) txt = (r.d!==null ? "Diámetro medio " + f1(r.d) + " mm → " : "") + "malignidad confirmada: sin categoría Lung-RADS";
     else if(r.exclude) txt = f.evol==="resuelto" ? "Resuelto: no cuenta para la categoría." : "No se clasifica con Lung-RADS.";
     else if(r.pending) txt = (t==="via" && f.viaAspect==="nodulo" && !f.via) ? "Elige el nivel de la vía aérea." : t==="quiste" ? "Elige el tipo de quiste." : "Ingresa el eje largo y el corto.";
     else {
@@ -1381,10 +1506,11 @@ function renderCards(E){
       if(r.d!==null) bits.push((t==="parcial" ? "Diámetro medio total " : "Diámetro medio ") + f1(r.d) + " mm");
       if(t==="parcial" && r.s!==null) bits.push("componente sólido " + f1(r.s) + " mm");
       if(pos(f.la)!==null && pos(f.sa)===null && t!=="benigno") bits.push("con un solo eje se asume nódulo redondo");
-      txt = (bits.length ? bits.join(" · ") + " → " : "") + (r.zero ? "categoría 0" : "categoría " + r.cat) + (r.provisional ? " (provisional)" : "");
+      txt = (bits.length ? bits.join(" · ") + " → " : "") + (r.zero ? "categoría 0" : "categoría " + r.cat) + (r.provisional ? " (provisional)" : "")
+        + (r.histoBenign ? " por histopatología benigna" : r.nodx ? " (histopatología no diagnóstica)" : "");
     }
     rd.textContent = txt;
-    rd.className = "readout" + (r.cat && RANK[r.cat]>=3 ? " hit" : "");
+    rd.className = "readout" + ((r.malignant || (r.cat && RANK[r.cat]>=3)) ? " hit" : "");
     const nt = $(p+"note");
     nt.hidden = !r.notes.length;
     nt.innerHTML = r.notes.map(n=>"<p>" + esc(n) + "</p>").join("");
@@ -1400,28 +1526,31 @@ function renderCards(E){
 let lastCode = null;
 function renderCodebox(E){
   const host = $("out-code");
-  if(!E.cat){
+  if(E.malignant){
+    host.innerHTML = '<span class="cb-malig">Sin categoría Lung-RADS</span>';
+  } else if(!E.cat){
     host.innerHTML = '<span class="cb-wait">' + (S.ronda ? "Completa las medidas de los hallazgos" : "Elige el tipo de estudio para empezar") + "</span>";
   } else {
     host.innerHTML = '<span class="pre">Lung-RADS</span><button type="button" class="seg k' + E.cat + '" data-sec="' + (E.cat==="0" ? (E.zero[0]==="inf" ? "sec-inf" : "sec-estudio") : "sec-nodulos") + '" title="Ir a la sección">' + esc(E.cat) + "</button>"
       + (E.sMod ? '<button type="button" class="seg mod" data-sec="sec-s" title="Ir a la sección">S</button>' : "");
   }
-  $("out-meaning").textContent = E.cat ? cap(DESC[E.cat]) + (E.sMod ? ", con hallazgo significativo no relacionado con cáncer de pulmón (S)." : ".") : "";
+  $("out-meaning").textContent = meaningText(E);
   const step = nextStep(E, S);
-  const detVal = E.cat==="0" ? "Condición de categoría 0"
+  const detVal = E.malignant ? E.malig.map(x=>"Hallazgo " + (x.i+1)).join(", ")
+    : E.cat==="0" ? "Condición de categoría 0"
     : E.det.length ? E.det.map(x=>"Hallazgo " + (x.i+1)).join(", ")
     : E.cat==="1" ? "Sin nódulos sospechosos" : E.cat==="2" && S.tib ? "Árbol en brote" : "Pendiente";
   const parts = [
-    ["Hallazgo determinante", detVal, !E.cat],
-    ["Resultado del tamizaje", E.cat ? screenResult(E.cat) : "Pendiente", !E.cat],
+    ["Hallazgo determinante", detVal, !E.cat && !E.malignant],
+    ["Resultado del tamizaje", E.malignant ? "No aplica: sale del tamizaje" : E.cat ? screenResult(E.cat) : "Pendiente", !E.cat && !E.malignant],
     ["Siguiente paso", step.short || "Pendiente", !step.short],
-    ["Fecha sugerida", step.date || (E.cat ? "No aplica" : "Pendiente"), !step.date]
+    ["Fecha sugerida", step.date || ((E.cat || E.malignant) ? "No aplica" : "Pendiente"), !step.date]
   ];
   $("out-parts").innerHTML = parts.map(p=>'<div><dt>' + p[0] + '</dt><dd' + (p[2] ? ' class="dim"' : "") + ">" + esc(p[1]) + "</dd></div>").join("");
   const cs = codeString(E);
-  $("cbar-code").textContent = cs || "Lung-RADS pendiente";
+  $("cbar-code").textContent = E.malignant ? "Malignidad confirmada" : (cs || "Lung-RADS pendiente");
   if(cs !== lastCode){
-    $("sr-status").textContent = cs ? "Categoría actual: " + cs : "";
+    $("sr-status").textContent = E.malignant ? "Resultado: malignidad confirmada, sin categoría Lung-RADS" : cs ? "Categoría actual: " + cs : "";
     lastCode = cs;
   }
 }
@@ -1618,6 +1747,7 @@ async function ensureJsPDF(){
   await loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
 }
 function exportFilename(ext, E){
+  if(E.malignant) return "Lung-RADS_malignidad-confirmada." + ext;
   const cs = codeString(E);
   const clean2 = cs ? cs.replace(/^Lung-RADS\s*/, "").replace(/\s+/g, "-") : "pendiente";
   return "Lung-RADS_" + (clean2 || "pendiente") + "." + ext;
@@ -1649,7 +1779,7 @@ async function downloadPDF(){
 
     doc.setFont("courier", "bold"); doc.setFontSize(19); doc.setTextColor(22,35,43);
     need(24); doc.text(pdfSafe(codeString(E) || "Categoría pendiente"), M, y); y += 18;
-    if(E.cat){ lines(cap(DESC[E.cat]) + (E.sMod ? ", con hallazgo significativo no relacionado con cáncer de pulmón (S)." : "."), 10.5, "normal", [51,70,79]); }
+    if(E.cat || E.malignant){ lines(meaningText(E), 10.5, "normal", [51,70,79]); }
     y += 8;
 
     if(S.findings.some(f=>f.lobe && f.type)){
@@ -1702,7 +1832,7 @@ async function downloadPDF(){
 function buildWordHtml(){
   const R = buildReport(), E = R.E;
   const code = esc(codeString(E) || "Categoría pendiente");
-  const mean = E.cat ? esc(cap(DESC[E.cat]) + (E.sMod ? ", con hallazgo significativo no relacionado con cáncer de pulmón (S)." : ".")) : "";
+  const mean = esc(meaningText(E));
   const map = S.findings.some(f=>f.lobe && f.type) ? '<p><img src="' + drawMapCanvas(E).toDataURL("image/png") + '" style="width:260px"></p>' : "";
   const f = R.findings.map(x=>"<p><b>" + esc(x.h) + ".</b> " + esc(x.t) + "</p>").join("");
   const imp = "<p>" + esc(R.impression || "Pendiente: elige el tipo de estudio y completa los hallazgos.") + "</p>";
