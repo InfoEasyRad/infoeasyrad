@@ -95,7 +95,7 @@ h1{margin:0;font-size:40px;line-height:1.02;font-weight:800;letter-spacing:-.025
 .chips.small label{font-size:13.5px;padding:6px 10px}
 
 .sublabel{display:block;font-size:13.5px;color:var(--muted);margin:14px 0 6px}
-.row{display:flex;flex-wrap:wrap;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
 .row.spaced{margin-top:12px}
 .sub{flex:1 1 150px;min-width:130px}
 .sub.full{flex:1 1 100%}
@@ -104,6 +104,11 @@ input[type=text],input[type=date],textarea{
   width:100%;font-family:var(--sans);font-size:15px;color:var(--ink);
   border:1px solid var(--line);background:#fff;padding:8px 10px;border-radius:6px;
 }
+input[type=text],input[type=date]{height:38px;min-height:38px}
+/* Safari en iPad y iPhone: el selector de fecha nativo no respeta el ancho de su columna y se encima con el campo vecino */
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;line-height:1.3;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+input[type=date]::-webkit-datetime-edit{padding:0}
 input[type=text]:focus,input[type=date]:focus,textarea:focus{outline:2px solid var(--focus);outline-offset:-1px;border-color:var(--focus)}
 input.num{font-family:var(--mono)}
 textarea{resize:vertical;min-height:72px;line-height:1.5}
