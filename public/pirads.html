@@ -1,0 +1,2148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PI-RADS v2.1: resonancia magnética de próstata</title>
+<meta name="description" content="Categoría PI-RADS v2.1 de la resonancia magnética de próstata por lesión, con mapa de sectores, densidad de PSA y conducta según la EAU 2026, extensión extraprostática, calidad PI-QUAL v2, PRECISE v2 y texto de informe.">
+<meta name="theme-color" content="#16232B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PI-RADS v2.1: resonancia magnética de próstata">
+<meta property="og:description" content="Puntúa cada lesión, márcala en el mapa de sectores y obtén la categoría PI-RADS, la densidad de PSA, la conducta sugerida y el texto del informe.">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F171C'/%3E%3Cellipse cx='11' cy='9' rx='4.6' ry='2.3' transform='rotate(-24 11 9)' fill='%23CDB8EC'/%3E%3Cellipse cx='21' cy='9' rx='4.6' ry='2.3' transform='rotate(24 21 9)' fill='%23CDB8EC'/%3E%3Cpath d='M7 13.5C7 11 10 10.5 16 10.5C22 10.5 25 11 25 13.5C25 20 20.5 27 16 27C11.5 27 7 20 7 13.5Z' fill='%23E9F0F2'/%3E%3Ccircle cx='19.5' cy='19' r='2.6' fill='%23F28374'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600;700&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EBEFF0;
+  --surface:#FFFFFF;
+  --ink:#16232B;
+  --ink-2:#33464F;
+  --muted:#5F7079;
+  --line:#C9D3D8;
+  --line-soft:#DCE3E6;
+  --visor:#0F171C;
+  --visor-line:#26343C;
+  --visor-text:#9FB1B9;
+  --gland:#1D2B32;
+  --accent:#6A4C93;
+  --accent-lt:#B79BE0;
+  --accent-ink:#4B2F73;
+  --accent-soft:#ECE6F4;
+  --info:#2D6F99;
+  --info-soft:#E3EEF4;
+  --warn-soft:#FFF4D6;
+  --warn-line:#C99A12;
+  --warn-ink:#6E5200;
+  --focus:#2D7BB0;
+  --sans:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"Atkinson Hyperlegible Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:15.5px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:hidden;
+}
+a{color:var(--ink-2)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+button,.chips label,svg{touch-action:manipulation}
+img,canvas{max-width:100%}
+
+/* ---------- navegación y cabecera ---------- */
+.topnav{padding:10px 28px;background:var(--surface);border-bottom:1px solid var(--line);font-size:14px}
+.topnav a{color:var(--ink-2);text-decoration:none}
+.topnav a:hover{text-decoration:underline}
+.masthead{background:var(--surface);border-bottom:1px solid var(--line);padding:26px 28px 24px}
+.masthead-inner{max-width:1320px;margin:0 auto;display:flex;flex-wrap:wrap;gap:16px 48px;align-items:flex-end;justify-content:space-between}
+h1{margin:0;font-size:40px;line-height:1.02;font-weight:800;letter-spacing:-.025em}
+.masthead .sub{margin:10px 0 0;max-width:64ch;color:var(--ink-2);font-size:15.5px}
+.cite{margin:0;font-size:13px;color:var(--muted);line-height:1.5;max-width:48ch}
+
+/* ---------- distribución ---------- */
+.wrap{max-width:1320px;margin:0 auto;padding:28px 28px 56px;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:36px;align-items:start}
+@media (max-width:1000px){.wrap{grid-template-columns:1fr;gap:26px;padding:20px 16px 48px}}
+
+/* ---------- formulario ---------- */
+.group{margin-bottom:34px}
+.group:last-child{margin-bottom:0}
+.group-head{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.group-head h2{margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.token{margin-left:auto;font-family:var(--mono);font-size:13px;font-weight:600;color:var(--accent-ink);background:var(--accent-soft);padding:3px 8px;border-radius:4px;white-space:nowrap}
+.group-lede{margin:-2px 0 14px;color:var(--muted);font-size:14px;max-width:70ch}
+.field{background:var(--surface);border:1px solid var(--line-soft);border-radius:8px;padding:16px 18px 18px;margin-bottom:12px}
+.field-title{display:block;font-weight:700;font-size:16px;margin:0 0 4px}
+.field-title .opt,.opt{font-weight:400;color:var(--muted);font-size:14px}
+.hint{margin:0 0 12px;color:var(--muted);font-size:14px;line-height:1.5;max-width:72ch}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips input{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
+.chips label{
+  display:inline-flex;align-items:baseline;gap:8px;flex-wrap:wrap;
+  border:1px solid var(--line);background:#fff;padding:7px 12px;border-radius:6px;
+  cursor:pointer;font-size:14.5px;line-height:1.3;transition:background .12s,border-color .12s,color .12s;
+}
+.chips label .tag{font-size:12.5px;color:var(--muted)}
+.chips label:hover{border-color:var(--ink-2)}
+.chips input:checked + label{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips input:checked + label .tag{color:#B9C9D0}
+.chips input:focus-visible + label{outline:2px solid var(--focus);outline-offset:2px}
+.chips.small label{font-size:13.5px;padding:6px 10px}
+.chips.score label > span:first-child{font-family:var(--mono);font-weight:700}
+
+.sublabel{display:block;font-size:13.5px;color:var(--muted);margin:14px 0 6px}
+.sublabel b{color:var(--accent-ink);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.row.spaced{margin-top:12px}
+.sub{flex:1 1 150px;min-width:130px}
+.sub.full{flex:1 1 100%}
+.sub > span{display:block;font-size:13.5px;color:var(--muted);margin-bottom:4px}
+input[type=text],input[type=date],textarea{
+  width:100%;font-family:var(--sans);font-size:15px;color:var(--ink);
+  border:1px solid var(--line);background:#fff;padding:8px 10px;border-radius:6px;
+}
+input[type=text],input[type=date]{height:38px;min-height:38px}
+/* Safari en iPad y iPhone: el selector de fecha nativo no respeta el ancho de su columna */
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;line-height:1.3;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+input[type=date]::-webkit-datetime-edit{padding:0}
+input[type=text]:focus,input[type=date]:focus,textarea:focus{outline:2px solid var(--focus);outline-offset:-1px;border-color:var(--focus)}
+input.num{font-family:var(--mono)}
+textarea{resize:vertical;min-height:72px;line-height:1.5}
+.readout{margin-top:12px;font-family:var(--mono);font-size:14px;background:#F1F4F5;border-radius:6px;padding:9px 12px;color:var(--ink-2)}
+.readout.hit{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.readout.prose{font-family:var(--sans)}
+.readout[hidden],.note[hidden],[hidden]{display:none!important}
+.note{margin-top:12px;font-size:14px;background:var(--info-soft);border-left:3px solid var(--info);padding:9px 12px;border-radius:0 6px 6px 0;color:#1F4B66}
+.note.warn{background:var(--warn-soft);border-left-color:var(--warn-line);color:var(--warn-ink)}
+.note p{margin:0 0 4px}
+.note p:last-child{margin:0}
+.switch{display:flex;align-items:flex-start;gap:9px;font-size:14.5px;color:var(--ink-2);margin-top:14px;cursor:pointer;line-height:1.4}
+.switch input{width:18px;height:18px;margin:1px 0 0;flex:0 0 auto;accent-color:var(--ink)}
+details.more{margin-top:14px;font-size:14px;border-top:1px solid var(--line-soft);padding-top:12px}
+details.more summary{cursor:pointer;color:var(--ink-2);font-weight:600}
+details.more[open] summary{margin-bottom:10px}
+details.more p,details.more li{color:var(--ink-2);margin:0 0 8px;line-height:1.5}
+details.more ul{margin:0;padding-left:18px}
+
+/* ---------- categorías ---------- */
+.cat{display:inline-flex;align-items:center;justify-content:center;min-width:2.4em;padding:2px 8px;border-radius:5px;font-family:var(--mono);font-weight:700;font-size:13.5px;line-height:1.4;background:#E4E7EA;color:#33464F}
+.cat.c1{background:#D5EEDD;color:#1E6B3A}
+.cat.c2{background:#E7F5EC;color:#1E6B3A}
+.cat.c3{background:#FFF1BF;color:#6E5200}
+.cat.c4{background:#FFDDB8;color:#8A4B00}
+.cat.c5{background:#F8CDC7;color:#9A2A1F}
+.cat.cnone{background:#F1F4F5;color:var(--muted)}
+
+/* ---------- lesiones (tarjetas) ---------- */
+.nod{background:var(--surface);border:1px solid var(--line-soft);border-radius:8px;padding:14px 18px 18px;margin-bottom:12px;transition:border-color .12s,box-shadow .12s}
+.nod.active{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.nod-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;padding-bottom:10px;border-bottom:1px solid var(--line-soft);margin-bottom:2px}
+.nod-n{font-weight:700;font-size:16px}
+.idx{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:2px 9px}
+.nod-btns{margin-left:auto;display:flex;gap:6px}
+.nod-del,.nod-mark{font-family:var(--sans);font-size:13.5px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink-2);padding:5px 12px;border-radius:6px;cursor:pointer}
+.nod-del:hover,.nod-mark:hover{border-color:var(--ink-2)}
+.nod-mark[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.addnod{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font-family:var(--sans);font-size:15px;font-weight:600;border:1px dashed var(--ink-2);background:transparent;color:var(--ink);padding:12px 16px;border-radius:8px;cursor:pointer;min-height:46px}
+.addnod:hover{background:#fff}
+.addnod[disabled]{opacity:.5;cursor:not-allowed}
+.empty-nod{margin:0 0 12px;color:var(--muted);font-size:14px}
+.stags{display:flex;flex-wrap:wrap;gap:6px;min-height:30px;align-items:center}
+.stags .none{font-size:13.5px;color:var(--muted)}
+.stag{display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:12.5px;border:1px solid var(--line);background:#F7F9FA;border-radius:5px;padding:2px 2px 2px 8px;color:var(--ink-2)}
+.stag button{border:0;background:none;color:var(--muted);font-size:15px;line-height:1;cursor:pointer;padding:3px 6px;border-radius:4px}
+.stag button:hover{background:#E4E9EC;color:var(--ink)}
+.subhead{display:block;font-weight:700;font-size:14.5px;margin:18px 0 0;padding-top:12px;border-top:1px dashed var(--line)}
+
+/* ---------- visor: mapa de sectores (elemento distintivo) ---------- */
+.visor{background:var(--visor);border-radius:12px;padding:12px 12px 14px;color:var(--visor-text);margin-bottom:14px}
+.visor-top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;font-size:13px;margin:2px 6px 4px}
+.visor-top b{color:#E6EDF0;font-weight:600}
+svg.map{display:block;width:100%;height:auto;-webkit-user-select:none;user-select:none}
+.sec{fill:var(--gland);stroke:#3E525B;stroke-width:1.1;cursor:pointer;transition:fill .12s}
+.sec:hover{fill:#2A3F49}
+.sec.lit:hover{filter:brightness(1.08)}
+.sec:focus{outline:none}
+.sec:focus-visible{stroke:#7DBDE6;stroke-width:2.6}
+.sec.on{stroke:#FFFFFF;stroke-width:2.4}
+.slab{font-family:var(--sans);font-size:13px;font-weight:600;fill:#9FB1B9;text-anchor:middle}
+.side{font-family:var(--sans);font-size:11.5px;fill:#6F838C;text-anchor:middle}
+.uret{fill:#0F171C;pointer-events:none}
+.mk{pointer-events:none}
+.mk circle{stroke:#0F171C;stroke-width:2}
+.mk text{font-family:var(--mono);font-size:12px;font-weight:700;fill:#0F171C;text-anchor:middle}
+.visor-read{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;border-top:1px solid var(--visor-line);margin:6px 6px 0;padding-top:10px;font-size:14.5px;color:#E6EDF0}
+.visor-read dt{color:var(--visor-text)}
+.visor-read dd{margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 6px 0;font-size:12.5px;color:var(--visor-text)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px}
+.key{margin:10px 6px 0;font-size:12.5px;line-height:1.5;color:#7F939C}
+
+/* ---------- panel de salida ---------- */
+.panel{position:sticky;top:18px}
+.codebox{background:var(--visor);color:#fff;border-radius:12px 12px 0 0;padding:18px 20px 16px}
+.cb-label{margin:0;font-size:13.5px;color:var(--visor-text)}
+.cb-code{margin:4px 0 2px;font-family:var(--mono);font-size:36px;font-weight:700;line-height:1.2;letter-spacing:-.01em;min-height:44px;overflow-wrap:anywhere}
+.cb-code .pre{color:#C8D4D9;font-weight:600;margin-right:.28em}
+.cb-code .seg{font:inherit;color:#fff;background:none;border:0;padding:0 .03em;margin:0;cursor:pointer;border-bottom:2px solid transparent;line-height:inherit;letter-spacing:inherit}
+.cb-code .seg:hover{border-bottom-color:currentColor}
+.cb-code .seg.k1{color:#7FD3A0}.cb-code .seg.k2{color:#A9DEBC}.cb-code .seg.k3{color:#F2CF5B}
+.cb-code .seg.k4{color:#F5A55C}.cb-code .seg.k5{color:#F28374}
+.cb-code .prov{font-family:var(--sans);font-size:14px;font-weight:600;color:#F2CF5B;margin-left:.6em;vertical-align:middle}
+.cb-wait{display:block;font-family:var(--sans);font-size:18px;font-weight:600;color:#C8D4D9;line-height:1.35;padding:8px 0 4px}
+.cb-nocat{display:block;font-family:var(--sans);font-size:24px;font-weight:700;color:#F5A096;line-height:1.25;padding:6px 0 2px}
+.cb-meaning{margin:2px 0 0;font-size:15px;color:#DCE4E8;min-height:1.5em}
+.cb-parts{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--visor-line)}
+.cb-parts div{min-width:0}
+.cb-parts dt{font-size:12.5px;color:var(--visor-text)}
+.cb-parts dd{margin:1px 0 0;font-size:14.5px;color:#fff}
+.cb-parts dd.dim{color:#7F939C}
+
+.report{background:var(--surface);border:1px solid var(--line-soft);border-top:0;border-radius:0 0 12px 12px;padding:18px 20px 20px;max-height:calc(100vh - 330px);overflow:auto;display:flex;flex-direction:column}
+/* en pantalla se lee primero la impresión; al imprimir vuelve el orden del informe */
+.imp-wrap{order:1}
+.find-wrap{order:2;margin-top:16px;padding-top:14px;border-top:1px solid var(--line-soft)}
+.imgmgr{order:3}
+.rep-sec{margin:0 0 14px}
+.rep-sec h3{margin:0 0 6px;font-size:15px;font-weight:700;color:var(--ink)}
+.rep-sec p{margin:0 0 7px;font-size:14.5px;line-height:1.6;color:var(--ink-2)}
+.rep-sec p b{color:var(--ink);font-weight:700}
+.rep-empty{color:var(--muted)!important;font-style:italic}
+.imp{background:#F2F5F6;border-radius:8px;padding:12px 14px}
+.imp p{color:var(--ink)}
+.imp ol{margin:0;padding-left:22px}
+.imp li{margin:0 0 7px;padding-left:2px;font-size:14.5px;line-height:1.6;color:var(--ink)}
+.imp li:last-child{margin-bottom:0}
+.imp li::marker{font-weight:700;color:var(--ink-2)}
+.rep-items{margin:0 0 9px;padding-left:12px;border-left:2px solid var(--line-soft)}
+.rep-items p{margin:0 0 6px}
+
+.imgmgr{margin-top:16px;padding-top:14px;border-top:1px solid var(--line-soft)}
+.imgmgr-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.imgmgr-head .lbl{font-size:14px;font-weight:700}
+.addimg-btn{font-family:var(--sans);font-size:13.5px;font-weight:600;border:1px dashed var(--line);background:#fff;color:var(--ink-2);padding:6px 12px;border-radius:6px;cursor:pointer}
+.addimg-btn:hover{border-color:var(--ink-2)}
+.imgmgr-grid{display:flex;flex-wrap:wrap;gap:8px}
+.imgmgr-grid:empty::after{content:"Sin imágenes adjuntas.";color:var(--muted);font-size:13.5px}
+.thumb{position:relative;width:72px;height:72px;border-radius:6px;overflow:hidden;border:1px solid var(--line-soft);flex:0 0 auto}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb button{position:absolute;top:3px;right:3px;width:20px;height:20px;border:0;border-radius:50%;background:rgba(15,23,28,.75);color:#fff;font-size:13px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+
+.actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;align-items:center}
+button.act{font-family:var(--sans);font-size:14.5px;font-weight:600;border:1px solid var(--ink);background:var(--ink);color:#fff;padding:9px 16px;cursor:pointer;border-radius:6px}
+button.act.ghost{background:#fff;color:var(--ink)}
+button.act:hover{background:var(--ink-2);border-color:var(--ink-2);color:#fff}
+.toast{font-size:13.5px;color:var(--info);font-weight:600}
+
+/* ---------- referencia ---------- */
+.refs{max-width:1320px;margin:0 auto;padding:8px 28px 40px}
+.refs > h2{font-size:20px;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--ink);font-weight:700}
+.refs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:1150px){.refs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.refs-grid{grid-template-columns:1fr}}
+.ref{background:var(--surface);border:1px solid var(--line-soft);border-radius:8px;padding:16px 16px 14px}
+.ref h3{margin:0 0 8px;font-size:16px}
+.ref table{width:100%;border-collapse:collapse;font-size:14px}
+.ref th{text-align:left;font-size:12.5px;color:var(--muted);font-weight:600;padding:0 6px 4px 0}
+.ref td{padding:6px 6px 6px 0;vertical-align:top;border-top:1px solid var(--line-soft);color:var(--ink-2);line-height:1.45}
+.ref td.k{width:3.6em;padding-right:8px}
+.ref td.m{font-family:var(--mono);font-size:13.5px;color:var(--ink)}
+.ref p{margin:8px 0 0;font-size:14px;color:var(--ink-2)}
+.ref ul{margin:0;padding-left:18px;font-size:14px;color:var(--ink-2)}
+.ref li{margin:0 0 6px;line-height:1.45}
+
+footer.legal{max-width:1320px;margin:0 auto;padding:0 28px 40px;color:var(--muted);font-size:13px;line-height:1.6}
+footer.legal .editor{margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid var(--line);font-weight:700;font-size:15px;color:var(--ink)}
+footer.legal .editor span{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-bottom:2px}
+footer.legal p{margin:0 0 8px}
+
+/* barra fija con la categoría (solo móvil) */
+.codebar{display:none}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- móvil ---------- */
+@media (max-width:1000px){
+  .panel{position:static}
+  .report{max-height:none;overflow:visible}
+  .codebar{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    background:var(--visor);color:#fff;border-top:1px solid var(--visor-line);
+    padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+    transition:transform .2s ease;
+  }
+  .codebar.away{transform:translateY(120%)}
+  .codebar .c{font-family:var(--mono);font-weight:700;font-size:18px;overflow-wrap:anywhere}
+  .codebar button{font-family:var(--sans);font-size:15px;font-weight:600;background:#fff;color:var(--ink);border:0;border-radius:6px;padding:10px 14px;min-height:44px;flex:0 0 auto;cursor:pointer}
+  body{padding-bottom:76px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .topnav{padding:10px 16px}
+  .masthead{padding:max(18px,env(safe-area-inset-top)) 16px 18px}
+  h1{font-size:32px}
+  .wrap{padding:16px max(14px,env(safe-area-inset-right)) 40px max(14px,env(safe-area-inset-left));gap:22px}
+  .refs{padding:4px 14px 32px}
+  footer.legal{padding:0 16px max(32px,env(safe-area-inset-bottom))}
+  .field,.nod{padding:14px 14px 16px}
+  .chips{gap:8px}
+  .chips label{min-height:44px;padding:9px 14px;font-size:15px;align-items:center}
+  .chips.small label{min-height:40px;font-size:14px}
+  input[type=text],input[type=date],textarea{font-size:16px;min-height:44px;padding:9px 11px}
+  .sub{flex:1 1 100%}
+  .sub.half{flex:1 1 40%}
+  .switch{font-size:15px;min-height:40px}
+  .switch input{width:22px;height:22px}
+  .nod-del,.nod-mark{min-height:40px}
+  .stag button{padding:7px 9px;font-size:17px}
+  .visor{padding:8px 4px 12px;margin:0 -4px 14px}
+  .slab{font-size:16px}
+  .side{font-size:15px}
+  .mk text{font-size:14px}
+  .cb-code{font-size:28px}
+  .codebox{padding:16px 16px 14px}
+  .report{padding:16px 14px}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  button.act{min-height:46px;padding:10px 8px;width:100%}
+  .toast{grid-column:1/-1}
+  .thumb button{width:28px;height:28px;font-size:16px}
+}
+
+/* ---------- impresión ---------- */
+@media print{
+  body{background:#fff;padding:0}
+  .topnav,.masthead,.formcol,.actions,.refs,footer.legal,.codebar,.imgmgr-head .addimg-btn,.thumb button{display:none!important}
+  .wrap{display:block;padding:0}
+  .panel{position:static}
+  .codebox{background:#fff;color:#000;border:1px solid #000;border-radius:0}
+  .cb-label,.cb-meaning,.cb-parts dt,.cb-parts dd,.cb-parts dd.dim,.cb-code .pre,.cb-code .seg,.cb-code .prov{color:#000!important}
+  .cb-parts{border-top-color:#999}
+  .report{max-height:none;overflow:visible;border:1px solid #000;border-top:0;border-radius:0}
+  .report > *{order:0!important}
+  .imp-wrap{order:2!important}
+  .find-wrap{order:1!important;margin-top:0;padding-top:0;border-top:0}
+  .imgmgr{order:3!important}
+  .imgmgr:has(.imgmgr-grid:empty){display:none}
+  .imp{background:#fff;border:1px solid #999}
+  .rep-items{border-left-color:#999}
+}
+</style>
+</head>
+<body>
+<nav class="topnav"><a href="/">← Hub</a></nav>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div>
+      <h1>PI-RADS v2.1</h1>
+      <p class="sub">Prostate Imaging Reporting and Data System: categoría de sospecha de cáncer de próstata clínicamente significativo en la resonancia magnética (RM), por lesión y por estudio, con densidad de PSA, conducta sugerida y texto de informe.</p>
+    </div>
+    <p class="cite">ACR, ESUR y AdMeTech Foundation. PI-RADS® v2.1 (2019), versión vigente. Turkbey B, Rosenkrantz AB, Haider MA, et al. <i>Eur Urol</i> 2019;76(3):340-351. Conducta con densidad de PSA: guía de cáncer de próstata de la EAU 2026, tabla 5.5.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ FORMULARIO ============ -->
+  <div class="formcol">
+
+    <section class="group" id="sec-estudio">
+      <div class="group-head"><h2>Indicación y técnica</h2><span class="token" title="Datos del estudio">RM</span></div>
+
+      <div class="field">
+        <span class="field-title">Indicación</span>
+        <p class="hint" id="hint-indic">PI-RADS se diseñó para la glándula sin tratamiento previo. La conducta con la densidad de PSA (tabla de la EAU) se validó en hombres sin biopsia previa.</p>
+        <div class="chips" id="f-indic"></div>
+        <div class="row spaced">
+          <label class="sub"><span>Edad (años) <span class="opt">(opcional)</span></span><input type="text" class="num" inputmode="numeric" autocomplete="off" id="f-edad" placeholder="64"></label>
+          <label class="sub"><span>PSA (ng/mL)</span><input type="text" class="num" inputmode="decimal" autocomplete="off" id="f-psa" placeholder="6.2"></label>
+          <label class="sub"><span>Fecha del PSA <span class="opt">(opcional)</span></span><input type="date" id="f-psafecha"></label>
+        </div>
+        <div class="row spaced" id="bx-row" hidden>
+          <label class="sub full"><span>Biopsia previa: fecha, técnica y resultado <span class="opt">(opcional)</span></span><input type="text" id="f-bx" autocomplete="off" placeholder="p. ej., biopsia sistemática transrectal de 12 cilindros (marzo 2026): negativa"></label>
+        </div>
+        <label class="switch"><input type="checkbox" id="f-ari"> Recibe un inhibidor de la 5-alfa reductasa (finasterida o dutasterida)</label>
+        <div class="note warn" id="note-ari" hidden>Estos fármacos reducen el PSA aproximadamente a la mitad: la densidad de PSA calculada puede subestimar el riesgo.</div>
+      </div>
+
+      <div class="field">
+        <span class="field-title">Protocolo</span>
+        <p class="hint">Multiparamétrica: T2, difusión y estudio dinámico con contraste. Biparamétrica: T2 y difusión, sin contraste; en la zona periférica, una DWI 3 queda en 3.</p>
+        <div class="chips" id="f-proto"></div>
+        <span class="sublabel">Campo magnético</span>
+        <div class="chips small" id="f-campo"></div>
+        <span class="sublabel">Bobina</span>
+        <div class="chips small" id="f-bobina"></div>
+        <div class="row spaced">
+          <label class="sub"><span>Valor b alto (s/mm²) <span class="opt">(opcional)</span></span><input type="text" class="num" inputmode="numeric" autocomplete="off" id="f-bhigh" placeholder="1400"></label>
+          <label class="sub" id="gd-wrap" hidden><span>Contraste <span class="opt">(opcional)</span></span><input type="text" id="f-gd" autocomplete="off" placeholder="p. ej., gadobutrol 0.1 mmol/kg"></label>
+        </div>
+        <div class="note warn" id="note-b" hidden>PI-RADS v2.1 pide un valor b alto de 1400 s/mm² o más (adquirido o calculado).</div>
+        <label class="switch"><input type="checkbox" id="f-antiesp"> Se administró antiespasmódico</label>
+      </div>
+
+      <div class="field">
+        <span class="field-title">Calidad de imagen <span class="opt">(opcional)</span></span>
+        <p class="hint">PI-QUAL v2 (2024): puntúa T2 y DWI con los 4 criterios de su hoja (delimitación de cápsula, vesículas seminales, conductos eyaculadores, haces neurovasculares y esfínter, y artefactos) y el DCE con 2 criterios. PI-RADS no tiene una categoría para estudios no diagnósticos.</p>
+        <span class="sublabel">T2</span><div class="chips small" id="f-qt2"></div>
+        <span class="sublabel">DWI</span><div class="chips small" id="f-qdwi"></div>
+        <div id="qdce-wrap" hidden><span class="sublabel">DCE</span><div class="chips small" id="f-qdce"></div></div>
+        <div class="readout" id="calc-pq" hidden></div>
+        <span class="sublabel">Artefactos</span>
+        <div class="chips small" id="f-artef"></div>
+        <span class="sublabel">Hemorragia</span>
+        <div class="chips small" id="f-hemo"></div>
+        <div class="row spaced" id="hemo-row" hidden>
+          <label class="sub full"><span>Localización</span><input type="text" id="f-hemodesc" autocomplete="off" placeholder="p. ej., zona periférica posterior de la base, bilateral"></label>
+        </div>
+        <div class="note" id="note-hemo" hidden>La hemorragia de la zona periférica puede confundir la lectura. Para estadificación conviene un intervalo de al menos 6 semanas tras la biopsia.</div>
+      </div>
+
+      <div class="field">
+        <span class="field-title">Comparación</span>
+        <div class="chips" id="f-comp"></div>
+        <div class="row spaced" id="fprev-row" hidden>
+          <label class="sub"><span>Fecha de la RM previa</span><input type="date" id="f-fprev"></label>
+        </div>
+        <div id="precise-wrap" hidden>
+          <span class="sublabel">Cambio en vigilancia activa (PRECISE v2)</span>
+          <div class="chips small" id="f-precise"></div>
+          <div class="readout prose" id="calc-precise" hidden></div>
+          <div class="note warn" id="note-precise" hidden>PRECISE se asigna comparando con la RM basal y con la más reciente.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="group" id="sec-prostata">
+      <div class="group-head"><h2>Glándula</h2><span class="token" title="Volumen y densidad de PSA">PSAD</span></div>
+
+      <div class="field">
+        <span class="field-title">Tamaño y volumen</span>
+        <p class="hint">Fórmula del elipsoide: anteroposterior × transversal × longitudinal × 0.52. El anteroposterior y el longitudinal se miden en el T2 sagital medio; el transversal, en el T2 axial. Si tienes el volumen por segmentación, escríbelo: reemplaza al calculado.</p>
+        <div class="row">
+          <label class="sub half"><span>Anteroposterior (mm)</span><input type="text" class="num" inputmode="decimal" autocomplete="off" id="f-ap" placeholder="38"></label>
+          <label class="sub half"><span>Transversal (mm)</span><input type="text" class="num" inputmode="decimal" autocomplete="off" id="f-tr" placeholder="52"></label>
+          <label class="sub half"><span>Longitudinal (mm)</span><input type="text" class="num" inputmode="decimal" autocomplete="off" id="f-cc" placeholder="45"></label>
+          <label class="sub half"><span>Volumen medido (mL) <span class="opt">(opcional)</span></span><input type="text" class="num" inputmode="decimal" autocomplete="off" id="f-volmed" placeholder="—"></label>
+        </div>
+        <div class="readout" id="calc-vol" hidden></div>
+      </div>
+
+      <div class="field">
+        <span class="field-title">Zona periférica <span class="opt">(fondo, fuera de las lesiones)</span></span>
+        <div class="chips small" id="f-pzbg"></div>
+        <span class="sublabel">Zona transicional</span>
+        <div class="chips small" id="f-tzbg"></div>
+        <div class="row spaced">
+          <label class="sub"><span>Protrusión intravesical (mm) <span class="opt">(opcional)</span></span><input type="text" class="num" inputmode="decimal" autocomplete="off" id="f-ipp" placeholder="—"></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="group" id="sec-lesiones">
+      <div class="group-head"><h2>Lesiones</h2><span class="token" title="Componente de la categoría PI-RADS">1–5</span></div>
+      <p class="group-lede">Agrega hasta 4 lesiones de categoría 3 o mayor y márcalas en el mapa. La categoría del estudio es la de la lesión más sospechosa; la lesión índice es la de mayor categoría (si empatan, la que tiene extensión extraprostática o la más grande).</p>
+
+      <div class="visor">
+        <div class="visor-top"><span id="v-hint">Toca un sector para crear la lesión 1</span><b id="v-count">Sin lesiones</b></div>
+        <svg class="map" id="map" role="group" aria-label="Mapa de sectores de PI-RADS v2.1: base, glándula media y ápex en vista axial, vesículas seminales y esfínter uretral externo"></svg>
+        <dl class="visor-read" id="v-read"></dl>
+        <div class="legend" aria-hidden="true">
+          <span><i style="background:#7FD3A0"></i>1–2</span>
+          <span><i style="background:#F2CF5B"></i>3</span>
+          <span><i style="background:#F5A55C"></i>4</span>
+          <span><i style="background:#F28374"></i>5</span>
+          <span><i style="background:#9FB1B9"></i>Sin puntuar</span>
+          <span><i style="background:transparent;border:2px solid #fff"></i>Lesión que estás marcando</span>
+        </div>
+        <p class="key">Vista axial: anterior arriba; derecha del paciente (D) a la izquierda de la imagen. ZP: zona periférica (a, anterior; pl, posterolateral; pm, posteromedial). ZC: zona central (solo en la base). ZT: zona transicional (a, anterior; p, posterior). EFMA: estroma fibromuscular anterior. 41 sectores de PI-RADS v2.1: 38 de la glándula, 2 vesículas seminales y el esfínter uretral externo.</p>
+      </div>
+
+      <div id="les-list"></div>
+      <div class="field" id="noles-field">
+        <span class="field-title">Sin lesiones focales</span>
+        <p class="hint">Categoría global del estudio. Se propone 2 si marcaste cambios de fondo en la zona periférica; puedes cambiarla.</p>
+        <div class="chips" id="f-noles"></div>
+      </div>
+      <button type="button" class="addnod" id="btn-addles">+ Agregar lesión</button>
+
+      <details class="more">
+        <summary>Criterios de puntuación de PI-RADS v2.1</summary>
+        <ul>
+          <li><b>Zona periférica:</b> la DWI es dominante. Con DWI 3, un DCE positivo sube la categoría a 4. El DCE no cambia las DWI 1, 2, 4 ni 5.</li>
+          <li><b>Zona transicional:</b> el T2 es dominante. T2 2 con DWI 4 o 5 sube a 3; T2 3 con DWI 5 sube a 4. El DCE no interviene. Los nódulos típicos encapsulados de hiperplasia son T2 1 y no se informan como lesión.</li>
+          <li><b>4 frente a 5:</b> las puntuaciones 5 de T2 y de DWI piden 15 mm o más, o extensión extraprostática o conducta invasiva definida.</li>
+          <li><b>DWI no diagnóstica:</b> se puntúa con T2 y DCE (T2 3 con DCE positivo sube a 4). Si tampoco hay DCE diagnóstico, el estudio solo sirve para valorar extensión extraprostática.</li>
+          <li><b>Estroma fibromuscular anterior:</b> el cáncer no se origina ahí; puntúa la lesión con los criterios de la zona de origen probable.</li>
+          <li><b>Medición:</b> diámetro mayor en el plano que mejor muestre la lesión; las lesiones de la zona periférica en el mapa de ADC y las de la zona transicional en T2. Indica serie e imagen.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="group" id="sec-estad">
+      <div class="group-head"><h2>Estadificación y otros hallazgos</h2><span class="token" title="Estadio local por RM">T</span></div>
+
+      <div class="field">
+        <span class="field-title">Vesículas seminales</span>
+        <div class="chips small" id="f-sv"></div>
+        <label class="switch"><input type="checkbox" id="f-t4"> Invasión de estructuras vecinas (cuello vesical, recto, esfínter externo, músculos elevadores o pared pélvica)</label>
+        <div class="row spaced" id="t4-row" hidden>
+          <label class="sub full"><span>Estructura afectada</span><input type="text" id="f-t4desc" autocomplete="off" placeholder="p. ej., cuello vesical"></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-title">Ganglios linfáticos</span>
+        <div class="chips small" id="f-ln"></div>
+        <div class="row spaced" id="ln-row" hidden>
+          <label class="sub full"><span>Localización y eje corto</span><input type="text" id="f-lndesc" autocomplete="off" placeholder="p. ej., ganglio obturador izquierdo redondeado de 9 mm de eje corto"></label>
+        </div>
+        <span class="sublabel">Huesos</span>
+        <div class="chips small" id="f-bone"></div>
+        <div class="row spaced" id="bone-row" hidden>
+          <label class="sub full"><span>Descripción</span><input type="text" id="f-bonedesc" autocomplete="off" placeholder="p. ej., lesión hipointensa en T1 en el ala iliaca derecha"></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-title">Otros hallazgos <span class="opt">(opcional)</span></span>
+        <textarea id="f-other" placeholder="Vejiga, recto, otros órganos pélvicos…"></textarea>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ SALIDA ============ -->
+  <aside class="panel" id="panel" aria-label="Resultado">
+    <div class="codebox">
+      <p class="cb-label">Categoría PI-RADS del estudio</p>
+      <div class="cb-code" id="out-code"></div>
+      <p class="cb-meaning" id="out-meaning"></p>
+      <dl class="cb-parts" id="out-parts"></dl>
+    </div>
+    <div class="report">
+      <div class="find-wrap" id="out-find"></div>
+      <div class="imp-wrap" id="out-imp"></div>
+      <div class="imgmgr">
+        <div class="imgmgr-head">
+          <span class="lbl">Imágenes adjuntas</span>
+          <button type="button" class="addimg-btn" id="btn-addimg">Añadir imágenes</button>
+          <input type="file" id="f-images" accept="image/*" multiple hidden>
+        </div>
+        <div class="imgmgr-grid" id="out-images"></div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="act" id="btn-copy" type="button">Copiar texto</button>
+      <button class="act" id="btn-pdf" type="button">Descargar PDF</button>
+      <button class="act" id="btn-word" type="button">Descargar Word</button>
+      <button class="act ghost" id="btn-print" type="button">Imprimir</button>
+      <button class="act ghost" id="btn-reset" type="button">Vaciar formulario</button>
+      <span class="toast" id="toast" role="status" aria-live="polite"></span>
+    </div>
+    <p class="sr-only" id="sr-status" aria-live="polite"></p>
+  </aside>
+</main>
+
+<section class="refs" aria-labelledby="refs-h">
+  <h2 id="refs-h">Referencia rápida</h2>
+  <div class="refs-grid">
+    <div class="ref">
+      <h3>Categorías PI-RADS v2.1</h3>
+      <table>
+        <tr><td class="k"><span class="cat c1">1</span></td><td>Muy baja: es muy improbable un cáncer clínicamente significativo</td></tr>
+        <tr><td class="k"><span class="cat c2">2</span></td><td>Baja: es improbable</td></tr>
+        <tr><td class="k"><span class="cat c3">3</span></td><td>Intermedia: la presencia es equívoca</td></tr>
+        <tr><td class="k"><span class="cat c4">4</span></td><td>Alta: es probable</td></tr>
+        <tr><td class="k"><span class="cat c5">5</span></td><td>Muy alta: es muy probable</td></tr>
+      </table>
+      <p>Cáncer clínicamente significativo: grupo de grado ISUP (Sociedad Internacional de Patología Urológica) 2 o mayor, volumen de 0.5 mL o más, o extensión extraprostática.</p>
+    </div>
+    <div class="ref">
+      <h3>Zona periférica (DWI dominante)</h3>
+      <table>
+        <tr><th>DWI</th><th>DCE</th><th>PI-RADS</th></tr>
+        <tr><td class="m">1</td><td>Cualquiera</td><td><span class="cat c1">1</span></td></tr>
+        <tr><td class="m">2</td><td>Cualquiera</td><td><span class="cat c2">2</span></td></tr>
+        <tr><td class="m">3</td><td>Negativo o sin DCE</td><td><span class="cat c3">3</span></td></tr>
+        <tr><td class="m">3</td><td>Positivo</td><td><span class="cat c4">4</span></td></tr>
+        <tr><td class="m">4</td><td>Cualquiera</td><td><span class="cat c4">4</span></td></tr>
+        <tr><td class="m">5</td><td>Cualquiera</td><td><span class="cat c5">5</span></td></tr>
+      </table>
+    </div>
+    <div class="ref">
+      <h3>Zona transicional (T2 dominante)</h3>
+      <table>
+        <tr><th>T2</th><th>DWI</th><th>PI-RADS</th></tr>
+        <tr><td class="m">1</td><td>Cualquiera</td><td><span class="cat c1">1</span></td></tr>
+        <tr><td class="m">2</td><td class="m">≤3</td><td><span class="cat c2">2</span></td></tr>
+        <tr><td class="m">2</td><td class="m">≥4</td><td><span class="cat c3">3</span></td></tr>
+        <tr><td class="m">3</td><td class="m">≤4</td><td><span class="cat c3">3</span></td></tr>
+        <tr><td class="m">3</td><td class="m">5</td><td><span class="cat c4">4</span></td></tr>
+        <tr><td class="m">4</td><td>Cualquiera</td><td><span class="cat c4">4</span></td></tr>
+        <tr><td class="m">5</td><td>Cualquiera</td><td><span class="cat c5">5</span></td></tr>
+      </table>
+      <p>Las lesiones T2 2 que suben a 3 por la DWI tienen una tasa baja de cáncer clínicamente significativo.</p>
+    </div>
+    <div class="ref">
+      <h3>Densidad de PSA y biopsia (EAU 2026)</h3>
+      <table>
+        <tr><th>PI-RADS</th><th>&lt;0.10</th><th>0.10–0.15</th><th>0.15–0.20</th><th>&gt;0.20</th></tr>
+        <tr><td class="m">1–2</td><td>No (3 %)</td><td>No (7 %)</td><td>No (8 %)</td><td>Considerar (18 %)</td></tr>
+        <tr><td class="m">3</td><td>No (4 %)</td><td>Considerar (13 %)</td><td>Considerar seriamente (29 %)</td><td>Biopsia (29 %)</td></tr>
+        <tr><td class="m">4–5</td><td>Biopsia (31 %)</td><td>Biopsia (54 %)</td><td>Biopsia (69 %)</td><td>Biopsia (77 %)</td></tr>
+      </table>
+      <p>Hombres sin biopsia previa. Entre paréntesis, la proporción de cáncer con grupo ISUP 2 o mayor en la cohorte de Schoots y Padhani (<i>BJU Int</i> 2021). Densidad en ng/mL/mL.</p>
+    </div>
+    <div class="ref">
+      <h3>Extensión extraprostática (grado EPE)</h3>
+      <table>
+        <tr><td class="k m">0</td><td>Sin signos</td></tr>
+        <tr><td class="k m">1</td><td>Contacto capsular de 15 mm o más, o abombamiento o irregularidad capsular</td></tr>
+        <tr><td class="k m">2</td><td>Ambos signos</td></tr>
+        <tr><td class="k m">3</td><td>Extensión franca visible</td></tr>
+      </table>
+      <p>Mehralivand S et al. <i>Radiology</i> 2019;290(3):709-719.</p>
+    </div>
+    <div class="ref">
+      <h3>PI-QUAL v2 y PRECISE v2</h3>
+      <ul>
+        <li><b>PI-QUAL v2:</b> 3, óptima (T2 y DWI 4/4; en multiparamétrica, además DCE 2/2); 2, aceptable (T2 y DWI 3/4 o más); 1, inadecuada (T2 o DWI 2/4 o menos). En multiparamétrica, un DCE 2/2 sube a 2 si T2 o DWI es 4/4.</li>
+        <li><b>PRECISE v2:</b> 1, resolución; 2, regresión; 3-V, estable con lesión visible; 3-NonV, estable sin lesión focal; 4, progresión (lesión nueva, más conspicua o con aumento de volumen mayor de 50 %); 5, progresión de estadio; X, no valorable.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="legal">
+  <p class="editor"><span>Edición y adaptación</span>Dr. Carlos Leonardo Maldonado Estrada, médico radiólogo (UNAH), fellow en imagen cardiaca</p>
+  <p>Herramienta de apoyo a la documentación clínica. Todo el procesamiento ocurre en tu navegador: no se transmite, guarda ni registra ningún dato del paciente. Las recomendaciones son de nivel poblacional y no sustituyen el juicio clínico ni la decisión compartida con el urólogo.</p>
+  <p>Fuentes: documento oficial PI-RADS® v2.1 (ACR, ESUR y AdMeTech Foundation, 2019) y su plantilla de informe; Turkbey B et al., <i>Eur Urol</i> 2019;76(3):340-351. Guía de cáncer de próstata de la Asociación Europea de Urología (EAU), 2026, tabla 5.5, adaptada de Schoots IG y Padhani AR, <i>BJU Int</i> 2021;127(2):175. de Rooij M et al., PI-QUAL v2, <i>Eur Radiol</i> 2024;34:7068-7079. Englman C et al., PRECISE v2, <i>Eur Urol</i> 2024;86(3):240-255. Mehralivand S et al., grado de extensión extraprostática, <i>Radiology</i> 2019;290(3):709-719. A diciembre de 2026, PI-RADS v2.1 sigue siendo la versión vigente; el Comité Directivo de PI-RADS prepara una vía diagnóstica basada en riesgo (PI-RADS Pathway 2026) y no ha publicado una versión 3 (Ponsiglione A, Schoots IG, Padhani AR, <i>Cancer Imaging</i> 2026;26:86). PI-RADS® es una marca registrada del American College of Radiology.</p>
+</footer>
+
+<div class="codebar" id="codebar">
+  <span class="c" id="cbar-code">PI-RADS pendiente</span>
+  <button type="button" id="cbar-go">Ver informe</button>
+</div>
+
+<script>
+"use strict";
+
+/* ============================================================
+   Utilidades
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const REDUCED = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+const NS = "http://www.w3.org/2000/svg";
+
+/* LOGIC-START: lógica pura, sin DOM (se prueba aparte) */
+function num(v){
+  if(v===null || v===undefined) return null;
+  const s = String(v).trim().replace(",", ".");
+  if(s==="" || s==="-" || s===".") return null;
+  const n = Number(s);
+  return Number.isFinite(n) ? n : null;
+}
+function pos(v){ const n = num(v); return (n!==null && n>0) ? n : null; }
+function r1(n){ return Math.round(n*10 + 1e-9)/10; }
+function r2(n){ return Math.round(n*100 + 1e-9)/100; }
+function fmt(n){ return String(r1(n)); }
+function f1(n){ return r1(n).toFixed(1); }
+function f2(n){ return r2(n).toFixed(2); }
+function cap(s){ return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+function joinY(arr){
+  const a = arr.filter(Boolean);
+  if(a.length < 2) return a.join("");
+  const last = a[a.length-1];
+  const conj = /^h?i(?![aeouáéóú])/i.test(last) ? " e " : " y ";
+  return a.slice(0,-1).join(", ") + conj + last;
+}
+function toggleIn(arr, v, on){
+  const i = arr.indexOf(v);
+  if(on && i<0) arr.push(v);
+  if(!on && i>=0) arr.splice(i,1);
+}
+function clean(s){ return String(s || "").trim().replace(/[.\s]+$/, ""); }
+
+/* zona de cada subsector del mapa */
+const ZONE_OF = {ZPa:"pz", ZPpl:"pz", ZPpm:"pz", ZC:"cz", ZTa:"tz", ZTp:"tz", EFMA:"as"};
+
+function maxSize(L){
+  const a = [pos(L.d1), pos(L.d2), pos(L.d3)].filter(x=>x!==null);
+  return a.length ? Math.max.apply(null, a) : null;
+}
+/* grado de extensión extraprostática de Mehralivand (0 a 3) */
+function epeGrade(L){
+  if(L.breach) return 3;
+  const lcc = pos(L.lcc);
+  const big = lcc!==null && lcc>=15;
+  if(big && L.bulge) return 2;
+  if(big || L.bulge) return 1;
+  return 0;
+}
+
+const NOTE_DCE_PZ = "Con DWI 3 en la zona periférica, un DCE positivo sube la categoría a 4: indica el resultado del DCE.";
+const NOTE_DCE_X = "Con T2 3 y DWI no diagnóstica, un DCE positivo sube la categoría a 4: indica el resultado del DCE.";
+const NOTE_DWIX = "DWI no diagnóstica: la categoría se obtiene de T2 y DCE. Si se puede corregir, conviene repetir la difusión.";
+const NOTE_NOCAT = "DWI y DCE no diagnósticos: según PI-RADS v2.1 el estudio solo sirve para valorar la extensión extraprostática; no se asigna categoría.";
+const NOTE_TZ1 = "T2 1 (nódulo típico encapsulado de hiperplasia): por lo general no se informa como lesión.";
+
+/* categoría de una lesión según las tablas de PI-RADS v2.1 */
+function lesionCat(L, proto){
+  const r = {cat:null, pending:[], notes:[], dom:null, provisional:false, noCat:false, rule:""};
+  if(!L.zone){ r.pending.push("la zona de origen"); return r; }
+  const mp = proto==="mp";
+  const dce = mp ? (L.dce || "") : "X";
+  if(L.dwi==="X"){
+    r.dom = "T2";
+    if(dce==="X"){ r.noCat = true; r.notes.push(NOTE_NOCAT); return r; }
+    if(!L.t2){ r.pending.push("T2"); return r; }
+    const t = +L.t2;
+    if(t===3){
+      if(dce==="pos"){ r.cat = 4; r.rule = "DWI no diagnóstica: T2 3 y DCE positivo = PI-RADS 4"; }
+      else {
+        r.cat = 3; r.rule = "DWI no diagnóstica: T2 3 y DCE " + (dce==="neg" ? "negativo" : "pendiente") + " = PI-RADS 3";
+        if(!dce){ r.provisional = true; r.notes.push(NOTE_DCE_X); }
+      }
+    } else { r.cat = t; r.rule = "DWI no diagnóstica: T2 " + t + " = PI-RADS " + t; }
+    r.notes.push(NOTE_DWIX);
+    return r;
+  }
+  if(L.zone==="pz"){
+    r.dom = "DWI";
+    if(!L.dwi){ r.pending.push("DWI"); return r; }
+    const d = +L.dwi;
+    if(d===3 && mp){
+      if(dce==="pos"){ r.cat = 4; r.rule = "Zona periférica: DWI 3 y DCE positivo = PI-RADS 4"; }
+      else {
+        r.cat = 3;
+        r.rule = "Zona periférica: DWI 3 y DCE " + (dce==="neg" ? "negativo" : dce==="X" ? "no diagnóstico" : "pendiente") + " = PI-RADS 3";
+        if(!dce){ r.provisional = true; r.notes.push(NOTE_DCE_PZ); }
+      }
+    } else if(d===3){ r.cat = 3; r.rule = "Zona periférica, biparamétrica: DWI 3 = PI-RADS 3"; }
+    else { r.cat = d; r.rule = "Zona periférica: DWI " + d + " = PI-RADS " + d; }
+    return r;
+  }
+  /* zona transicional: T2 dominante */
+  r.dom = "T2";
+  if(!L.t2){ r.pending.push("T2"); return r; }
+  const t = +L.t2;
+  if(t===1 || t===4 || t===5){
+    r.cat = t; r.rule = "Zona transicional: T2 " + t + " = PI-RADS " + t;
+    if(t===1) r.notes.push(NOTE_TZ1);
+    return r;
+  }
+  if(!L.dwi){ r.pending.push("DWI"); return r; }
+  const d = +L.dwi;
+  if(t===2){ r.cat = d>=4 ? 3 : 2; r.rule = "Zona transicional: T2 2 y DWI " + d + " = PI-RADS " + r.cat + (d>=4 ? " (sube por la DWI)" : ""); }
+  else { r.cat = d===5 ? 4 : 3; r.rule = "Zona transicional: T2 3 y DWI " + d + " = PI-RADS " + r.cat + (d===5 ? " (sube por la DWI)" : ""); }
+  return r;
+}
+
+/* revisa que las puntuaciones 4 y 5 sean coherentes con el tamaño y la extensión */
+function consistencyNotes(L, r){
+  const m = maxSize(L), breach = !!L.breach;
+  [["T2", L.t2], ["DWI", L.dwi]].forEach(p=>{
+    const s = p[0], v = p[1];
+    if(v==="4" && ((m!==null && m>=15) || breach))
+      r.notes.push(s + " 4 con " + (breach ? "extensión extraprostática franca" : fmt(m) + " mm") + ": la puntuación 4 es para menos de 15 mm sin extensión definida; corresponde a " + s + " 5.");
+    if(v==="5" && m!==null && m<15 && !breach)
+      r.notes.push(s + " 5 pide 15 mm o más, o extensión extraprostática o conducta invasiva definida; con " + fmt(m) + " mm revisa la puntuación.");
+  });
+}
+
+/* volumen prostático en mL: medido o por elipsoide (mm³ / 1000) */
+function prostVol(st){
+  const vm = pos(st.volmed);
+  if(vm!==null) return {vol:vm, calc:false};
+  const a = pos(st.ap), b = pos(st.tr), c = pos(st.cc);
+  if(a===null || b===null || c===null) return {vol:null, calc:false};
+  return {vol:a*b*c*0.52/1000, calc:true};
+}
+/* bandas de densidad de PSA de la tabla 5.5 de la EAU (se usa el valor redondeado que se muestra) */
+function psadBand(p){
+  if(p===null) return null;
+  const v = r2(p);
+  return v<0.10 ? "low" : v<0.15 ? "il" : v<=0.20 ? "ih" : "high";
+}
+const BAND_TEXT = {low:"baja (menor de 0.10)", il:"intermedia-baja (0.10 a 0.15)", ih:"intermedia-alta (0.15 a 0.20)", high:"alta (mayor de 0.20)"};
+const RISK = {"12":{low:3, il:7, ih:8, high:18}, "3":{low:4, il:13, ih:29, high:29}, "45":{low:31, il:54, ih:69, high:77}};
+function riskOf(cat, band){
+  if(!cat || !band) return null;
+  const g = cat<=2 ? "12" : cat===3 ? "3" : "45";
+  return RISK[g][band];
+}
+
+/* PI-QUAL v2: T2 y DWI en "le2" (≤2/4), "3" o "4"; DCE en "0", "1" o "2" criterios */
+function piqual(st){
+  if(!st.qt2 || !st.qdwi) return null;
+  const T = st.qt2==="le2" ? 2 : +st.qt2, D = st.qdwi==="le2" ? 2 : +st.qdwi;
+  if(st.proto!=="mp"){
+    if(T<=2 || D<=2) return 1;
+    return (T===4 && D===4) ? 3 : 2;
+  }
+  if(!st.qdce) return null;
+  const C = +st.qdce;
+  if(T<=2 || D<=2) return (C===2 && (T===4 || D===4)) ? 2 : 1;
+  return (T===4 && D===4 && C===2) ? 3 : 2;
+}
+const PQ_TEXT = {1:"inadecuada", 2:"aceptable", 3:"óptima"};
+
+function nolesDefault(st){ return (st.pzbg && st.pzbg!=="normal") ? 2 : 1; }
+
+function evaluate(st){
+  const E = {wait:null, cat:null, lesions:[], idx:null, top:null, provisional:false, noCat:false,
+    vol:null, volCalc:false, psa:pos(st.psa), psad:null, band:null, pq:piqual(st), n3:0, anyDwiX:false};
+  const v = prostVol(st); E.vol = v.vol; E.volCalc = v.calc;
+  if(E.psa!==null && E.vol!==null){ E.psad = E.psa/E.vol; E.band = psadBand(E.psad); }
+  st.lesions.forEach((L, i)=>{
+    const r = lesionCat(L, st.proto);
+    r.i = i; r.id = L.id; r.size = maxSize(L); r.epe = epeGrade(L);
+    if(st.proto) consistencyNotes(L, r);
+    if(L.dwi==="X") E.anyDwiX = true;
+    E.lesions.push(r);
+  });
+  if(!st.proto){ E.wait = "proto"; return E; }
+  const scored = E.lesions.filter(r=>r.cat!==null);
+  if(!st.lesions.length){
+    E.cat = st.noles ? +st.noles : nolesDefault(st);
+  } else if(scored.length){
+    E.cat = Math.max.apply(null, scored.map(r=>r.cat));
+    const top = scored.slice().sort((a,b)=>b.cat-a.cat || b.epe-a.epe || (b.size||0)-(a.size||0) || a.i-b.i)[0];
+    E.top = top.i;
+    if(E.cat>=3) E.idx = top.i;
+  } else if(E.lesions.every(r=>r.noCat)){
+    E.noCat = true;
+  } else {
+    E.wait = "lesion";
+  }
+  E.n3 = scored.filter(r=>r.cat>=3).length;
+  E.provisional = E.cat!==null && E.lesions.some(r=>(r.cat===null && !r.noCat) || r.provisional);
+  return E;
+}
+
+/* conducta sugerida: EAU 2026 (tabla 5.5) en hombres sin biopsia; criterios de rebiopsia; PRECISE en vigilancia */
+function advice(E, st){
+  const ind = st.indic || "naive";
+  if(E.cat===null) return {short:null, long:null};
+  if(ind==="estad") return {short:"Estadificación local", long:null};
+  if(ind==="av"){
+    const p = st.precise;
+    if(!p) return {short:"Asigna PRECISE v2", long:null};
+    if(p==="X") return {short:"Comparación no valorable", long:"La calidad de imagen no permite asignar la categoría PRECISE v2; valorar repetir el estudio según el protocolo de vigilancia activa."};
+    if(p==="4") return {short:"Biopsia de confirmación", long:"Progresión radiológica (PRECISE v2: 4): se sugiere biopsia dirigida de confirmación, según el protocolo de vigilancia activa."};
+    if(p==="5") return {short:"Revaloración urológica", long:"Progresión de estadio (PRECISE v2: 5): se sugiere valoración urológica para reconsiderar el manejo."};
+    return {short:"Continuar vigilancia", long:"Sin progresión radiológica: continuar la vigilancia activa según el protocolo del urólogo."};
+  }
+  const c = E.cat, b = E.band;
+  const target = "biopsia dirigida por RM de la lesión índice" + (E.n3>1 ? " y de las demás lesiones de categoría 3 o mayor" : "");
+  if(ind==="negbx"){
+    if(c>=4) return {short:"Biopsia dirigida", long:"Se sugiere " + target + "."};
+    if(c===3) return {short:"Considerar biopsia dirigida", long:"Considerar " + target + ", ponderando la densidad de PSA y el riesgo clínico."};
+    return {short:"Sin biopsia dirigida", long:"Sin lesión que justifique biopsia dirigida; si la sospecha clínica persiste alta, valorar biopsia sistemática en decisión compartida."};
+  }
+  if(c>=4) return {short:"Biopsia dirigida", long:"Se sugiere " + target + " (3 a 5 cilindros por lesión), combinada con biopsia sistemática o perilesional según el protocolo del urólogo."};
+  const risk = riskOf(c, b);
+  const rtxt = risk!==null ? " (riesgo de cáncer clínicamente significativo cercano a " + risk + " % con esta combinación, según la tabla de la Asociación Europea de Urología [EAU])" : "";
+  if(c===3){
+    if(!b) return {short:"Decidir con la densidad de PSA", long:"PI-RADS 3: decidir la biopsia con la densidad de PSA y el riesgo clínico."};
+    if(b==="low") return {short:"Sin biopsia; seguimiento con PSA", long:"No se sugiere biopsia inmediata" + rtxt + "; seguimiento clínico con PSA (red de seguridad) y nueva RM si aumenta la sospecha."};
+    if(b==="il") return {short:"Considerar biopsia", long:"Considerar " + target + rtxt + ", según el riesgo clínico y la decisión compartida."};
+    if(b==="ih") return {short:"Considerar seriamente biopsia", long:"Se sugiere considerar seriamente " + target + rtxt + "."};
+    return {short:"Biopsia dirigida", long:"Se sugiere " + target + rtxt + "."};
+  }
+  if(!b) return {short:"Decidir con la densidad de PSA", long:"Sin lesión que justifique biopsia dirigida; la indicación de biopsia sistemática depende de la densidad de PSA y del riesgo clínico."};
+  if(b==="high") return {short:"Considerar biopsia sistemática", long:"Densidad de PSA alta (mayor de 0.20 ng/mL/mL): considerar biopsia sistemática" + rtxt + ", según el riesgo clínico."};
+  return {short:"Sin biopsia; seguimiento con PSA", long:"No se sugiere biopsia" + rtxt + "; seguimiento clínico con PSA (red de seguridad)."};
+}
+
+/* estadio local por RM */
+function stageT(E, st){
+  if(st.t4) return "T4";
+  if(st.sv && st.sv!=="no") return "T3b";
+  if(E.lesions.some(r=>r.epe===3)) return "T3a";
+  return "T2";
+}
+/* LOGIC-END */
+
+/* ============================================================
+   Catálogos y textos
+   ============================================================ */
+const INDIC = [["naive","Sin biopsia previa"],["negbx","Biopsia previa negativa"],["av","Vigilancia activa"],["estad","Cáncer confirmado: estadificación"]];
+const INDIC_TEXT = {
+  naive:"Sospecha de cáncer de próstata, sin biopsia previa.",
+  negbx:"Sospecha persistente de cáncer de próstata con biopsia previa negativa.",
+  av:"Cáncer de próstata en vigilancia activa.",
+  estad:"Cáncer de próstata confirmado por biopsia: estadificación local."
+};
+const PROTO = [["mp","Multiparamétrica","T2, DWI y DCE"],["bp","Biparamétrica","T2 y DWI"]];
+const CAMPO = [["1.5","1.5 T"],["3","3 T"]];
+const BOBINA = [["pel","De superficie pélvica"],["endo","Endorrectal"]];
+const QSEQ = [["le2","≤2/4"],["3","3/4"],["4","4/4"]];
+const QDCE = [["0","0/2"],["1","1/2"],["2","2/2"]];
+const ARTEF = [["mov","Movimiento"],["gas","Gas rectal o distorsión por susceptibilidad"],["metal","Prótesis o material metálico"],["ruido","Ruido o baja señal"]];
+const ARTEF_TEXT = {mov:"movimiento", gas:"distorsión por gas rectal o susceptibilidad magnética", metal:"material metálico", ruido:"ruido o baja relación señal-ruido"};
+const HEMO = [["no","Sin hemorragia"],["si","Hemorragia posbiopsia"]];
+const COMP = [["sin","Sin estudios previos"],["previa","Con RM previa"]];
+const PRECISE = [["1","1","resolución"],["2","2","regresión"],["3V","3-V","estable, lesión visible"],["3N","3-NonV","estable, sin lesión focal"],["4","4","progresión"],["5","5","progresión de estadio"],["X","X","no valorable"]];
+const PRECISE_LABEL = {"1":"1", "2":"2", "3V":"3-V", "3N":"3-NonV", "4":"4", "5":"5", "X":"X"};
+const PRECISE_TEXT = {
+  "1":"resolución de los hallazgos sospechosos previos",
+  "2":"disminución de tamaño o de conspicuidad de los hallazgos previos",
+  "3V":"estable, con lesión focal visible sin cambios de tamaño ni de conspicuidad",
+  "3N":"estable, sin lesión focal y con cambios difusos sin modificación",
+  "4":"aumento significativo de tamaño o de conspicuidad, o lesión focal nueva",
+  "5":"progresión de estadio definida (extensión extraprostática, invasión de vesículas seminales o metástasis)",
+  "X":"no valorable por la calidad de imagen"
+};
+const PZBG = [["normal","Homogénea, normal"],["cunas","Bandas o cuñas hipointensas"],["difusa","Hipointensidad difusa leve"],["hetero","Heterogénea"]];
+const PZBG_TEXT = {
+  normal:"De señal homogénea, sin alteraciones fuera de las lesiones descritas.",
+  cunas:"Con bandas y áreas en cuña hipointensas en T2, sin restricción focal de la difusión, en relación con cambios inflamatorios o atrofia.",
+  difusa:"Con hipointensidad difusa leve en T2, sin lesión focal asociada.",
+  hetero:"De señal heterogénea en T2, sin lesión focal sospechosa fuera de las descritas."
+};
+const TZBG = [["no","Sin hiperplasia"],["leve","HPB leve"],["mod","HPB moderada"],["marc","HPB marcada"]];
+const TZBG_TEXT = {
+  no:"Sin cambios de hiperplasia.",
+  leve:"Con cambios leves de HPB.",
+  mod:"Con cambios moderados de HPB.",
+  marc:"Con cambios marcados de HPB."
+};
+const NOLES = [["1","PI-RADS 1"],["2","PI-RADS 2"]];
+const SV = [["no","Sin invasión"],["d","Invasión derecha"],["i","Invasión izquierda"],["bi","Invasión bilateral"]];
+const LN = [["no","Sin adenopatías sospechosas"],["si","Adenopatías sospechosas"]];
+const BONE = [["no","Sin lesiones sospechosas"],["si","Lesiones sospechosas"]];
+
+const ZONES = [["pz","Periférica"],["tz","Transicional"]];
+const SEQ = [["adc","Mapa de ADC"],["t2","T2"],["dwi","DWI b alto"],["dce","DCE"]];
+const SEQ_TEXT = {adc:"el mapa de ADC", t2:"T2", dwi:"la imagen de DWI de b alto", dce:"el DCE"};
+const T2_PZ = [["1","1","uniforme hiperintensa"],["2","2","lineal, en cuña o difusa leve"],["3","3","heterogénea o no circunscrita"],["4","4","circunscrita homogénea, <15 mm"],["5","5","≥15 mm o extensión definida"]];
+const T2_TZ = [["1","1","nódulo típico encapsulado"],["2","2","nódulo atípico o banda leve"],["3","3","heterogénea, márgenes borrosos"],["4","4","lenticular o no circunscrita, <15 mm"],["5","5","≥15 mm o extensión definida"]];
+const DWI = [["1","1","normal"],["2","2","lineal o en cuña"],["3","3","focal, marcada solo en ADC o en b alto"],["4","4","marcada en ADC y b alto, <15 mm"],["5","5","≥15 mm o extensión definida"],["X","X","no diagnóstica"]];
+const DCE = [["pos","Positivo"],["neg","Negativo"],["X","No diagnóstico"]];
+const NVB = [["no","Sin contacto"],["contacto","Contacto"],["afect","Afectación"]];
+
+const T2_TEXT = {
+  pz:{
+    "1":"señal hiperintensa uniforme (normal)",
+    "2":"hipointensidad lineal, en cuña o difusa leve, de márgenes mal definidos",
+    "3":"hipointensidad moderada heterogénea o no circunscrita",
+    "4":"foco circunscrito, homogéneo y moderadamente hipointenso, confinado a la próstata, menor de 15 mm",
+    "5":"foco circunscrito, homogéneo y moderadamente hipointenso de 15 mm o más, o con extensión extraprostática o conducta invasiva definida"
+  },
+  tz:{
+    "1":"zona transicional normal o nódulo redondo completamente encapsulado",
+    "2":"nódulo mayormente encapsulado o circunscrito y homogéneo sin cápsula, o área homogénea levemente hipointensa entre nódulos",
+    "3":"señal heterogénea de márgenes borrosos",
+    "4":"lesión lenticular o no circunscrita, homogénea y moderadamente hipointensa, menor de 15 mm",
+    "5":"lesión lenticular o no circunscrita, homogénea y moderadamente hipointensa, de 15 mm o más, o con extensión extraprostática o conducta invasiva definida"
+  }
+};
+const DWI_TEXT = {
+  "1":"sin alteraciones en el mapa de ADC ni en la imagen de b alto",
+  "2":"hipointensidad lineal o en cuña en el ADC y/o hiperintensidad lineal o en cuña en b alto",
+  "3":"foco hipointenso en el ADC y/o hiperintenso en b alto, marcado en una de las dos pero no en ambas",
+  "4":"foco marcadamente hipointenso en el ADC y marcadamente hiperintenso en b alto, menor de 15 mm",
+  "5":"foco marcadamente hipointenso en el ADC y marcadamente hiperintenso en b alto, de 15 mm o más, o con extensión extraprostática o conducta invasiva definida"
+};
+const MEANING = {
+  1:"muy baja probabilidad de cáncer clínicamente significativo",
+  2:"baja probabilidad de cáncer clínicamente significativo",
+  3:"probabilidad intermedia (equívoca) de cáncer clínicamente significativo",
+  4:"alta probabilidad de cáncer clínicamente significativo",
+  5:"muy alta probabilidad de cáncer clínicamente significativo"
+};
+const CAT_HEX = {1:"#7FD3A0", 2:"#A9DEBC", 3:"#F2CF5B", 4:"#F5A55C", 5:"#F28374"};
+const CAT_LIGHT = {1:"#CDEFD8", 2:"#E1F4E8", 3:"#FBE7A1", 4:"#F9CDA2", 5:"#F5B3AA"};
+const MAX_LES = 4;
+
+/* sectores */
+const LEVELS = [["b","Base","la base"],["m","Media","la glándula media"],["a","Ápex","el ápex"]];
+const LEVEL_TEXT = {b:"la base", m:"la glándula media", a:"el ápex"};
+const LEVEL_SHORT = {b:"base", m:"media", a:"ápex"};
+const SUBS = [
+  ["ZPa","zona periférica anterior","f"],["ZPpl","zona periférica posterolateral","f"],["ZPpm","zona periférica posteromedial","f"],
+  ["ZC","zona central","f"],["ZTa","zona transicional anterior","f"],["ZTp","zona transicional posterior","f"],
+  ["EFMA","estroma fibromuscular anterior","m"]
+];
+const SUB_TEXT = {}; const SUB_G = {};
+SUBS.forEach(s=>{ SUB_TEXT[s[0]] = s[1]; SUB_G[s[0]] = s[2]; });
+const SUB_ORDER = SUBS.map(s=>s[0]);
+const SIDE_ADJ = {f:{D:"derecha", I:"izquierda", B:"bilateral"}, m:{D:"derecho", I:"izquierdo", B:"bilateral"}};
+const EXTRA = {"VS-D":"vesícula seminal derecha", "VS-I":"vesícula seminal izquierda", "EUE":"esfínter uretral externo"};
+const EXTRA_SHORT = {"VS-D":"VS D", "VS-I":"VS I", "EUE":"EUE"};
+
+function parseKey(k){
+  if(EXTRA[k]) return {extra:true, key:k};
+  const p = k.split("-");
+  return {lvl:p[0], sub:p[1], side:p[2], key:k};
+}
+function sectorShort(k){
+  const p = parseKey(k);
+  if(p.extra) return EXTRA_SHORT[k];
+  return LEVEL_SHORT[p.lvl] + " " + p.sub + " " + p.side;
+}
+function sectorLong(k){
+  const p = parseKey(k);
+  if(p.extra) return EXTRA[k];
+  return SUB_TEXT[p.sub] + " " + SIDE_ADJ[SUB_G[p.sub]][p.side] + " de " + LEVEL_TEXT[p.lvl];
+}
+function levelsPhrase(lv){
+  const order = ["b","m","a"].filter(x=>lv.includes(x));
+  if(order.length===3) return "desde la base hasta el ápex";
+  let t;
+  if(order.length===2 && order.join("")!=="ba") t = "de " + LEVEL_TEXT[order[0]] + " a " + LEVEL_TEXT[order[1]];
+  else t = "de " + joinY(order.map(x=>LEVEL_TEXT[x]));
+  return t.replace(/^de el /, "del ").replace(/ a el /, " al ");
+}
+/* texto de localización: agrupa por subsector y lado */
+function locPhrase(sectors){
+  const groups = {};
+  const extras = [];
+  sectors.forEach(k=>{
+    const p = parseKey(k);
+    if(p.extra){ extras.push(EXTRA[k]); return; }
+    const g = groups[p.sub] || (groups[p.sub] = {D:[], I:[]});
+    if(!g[p.side].includes(p.lvl)) g[p.side].push(p.lvl);
+  });
+  const out = [];
+  SUB_ORDER.forEach(sub=>{
+    const g = groups[sub]; if(!g) return;
+    const adj = SIDE_ADJ[SUB_G[sub]];
+    const same = g.D.length && g.I.length && g.D.slice().sort().join()===g.I.slice().sort().join();
+    if(same) out.push(SUB_TEXT[sub] + " " + adj.B + " " + levelsPhrase(g.D));
+    else ["D","I"].forEach(sd=>{ if(g[sd].length) out.push(SUB_TEXT[sub] + " " + adj[sd] + " " + levelsPhrase(g[sd])); });
+  });
+  return joinY(out.concat(extras.sort()));
+}
+function shortLoc(sectors){
+  const subs = [], lv = [];
+  sectors.forEach(k=>{
+    const p = parseKey(k);
+    if(p.extra){ if(!subs.includes(EXTRA_SHORT[k])) subs.push(EXTRA_SHORT[k]); return; }
+    const s = p.sub + " " + p.side;
+    if(!subs.includes(s)) subs.push(s);
+    if(!lv.includes(p.lvl)) lv.push(p.lvl);
+  });
+  const lvs = ["b","m","a"].filter(x=>lv.includes(x)).map(x=>LEVEL_SHORT[x]).join(", ");
+  return subs.join(" / ") + (lvs ? " · " + lvs : "");
+}
+function lesionSide(L){
+  const s = new Set();
+  L.sectors.forEach(k=>{ const p = parseKey(k); if(p.extra){ if(k==="VS-D") s.add("D"); if(k==="VS-I") s.add("I"); } else s.add(p.side); });
+  return s.size===1 ? Array.from(s)[0] : null;
+}
+
+/* ============================================================
+   Estado
+   ============================================================ */
+let NID = 0;
+function newLesion(){
+  NID++;
+  return {id:NID, zone:"", sectors:[], d1:"", d2:"", d3:"", seq:"", serie:"", prev:"", t2:"", dwi:"", dce:"",
+    lcc:"", bulge:false, breach:false, nvb:"", nvbd:"", eue:false, desc:""};
+}
+function defaults(){
+  return {indic:"", edad:"", psa:"", psafecha:"", bx:"", ari:false,
+    proto:"", campo:"", bobina:"", bhigh:"", gd:"", antiesp:false,
+    qt2:"", qdwi:"", qdce:"", artef:[], hemo:"no", hemodesc:"",
+    comp:"", fprev:"", precise:"",
+    ap:"", tr:"", cc:"", volmed:"", pzbg:"", tzbg:"", ipp:"",
+    lesions:[], active:null, noles:"",
+    sv:"no", t4:false, t4desc:"", ln:"no", lndesc:"", bone:"no", bonedesc:"", other:"",
+    images:[]};
+}
+let S = defaults();
+const LES = id => S.lesions.find(L=>L.id===id);
+
+/* ============================================================
+   Textos del informe
+   ============================================================ */
+function fmtIso(iso){
+  if(!iso) return "";
+  const p = iso.split("-");
+  return p.length===3 ? p[2] + "/" + p[1] + "/" + p[0] : iso;
+}
+function indicationText(){
+  const parts = [];
+  parts.push(S.indic ? INDIC_TEXT[S.indic] : "Valoración de la próstata.");
+  const psa = pos(S.psa);
+  if(psa!==null) parts.push("PSA de " + fmt(psa) + " ng/mL" + (S.psafecha ? " (" + fmtIso(S.psafecha) + ")" : "") + ".");
+  const ed = pos(S.edad);
+  if(ed!==null) parts.push("Edad: " + Math.round(ed) + " años.");
+  if(S.indic && S.indic!=="naive" && clean(S.bx)) parts.push("Biopsia previa: " + clean(S.bx) + ".");
+  if(S.ari) parts.push("Recibe un inhibidor de la 5-alfa reductasa.");
+  return parts.join(" ");
+}
+function techText(){
+  if(!S.proto) return "Pendiente: elige el protocolo.";
+  const mp = S.proto==="mp";
+  let t = "RM " + (mp ? "multiparamétrica" : "biparamétrica") + " de próstata";
+  if(S.campo) t += " en equipo de " + (S.campo==="1.5" ? "1.5" : "3") + " T";
+  if(S.bobina) t += " con bobina " + (S.bobina==="endo" ? "endorrectal" : "de superficie pélvica");
+  t += ", según los parámetros de PI-RADS v2.1: secuencias potenciadas en T2 en el plano axial y en al menos un plano ortogonal, y DWI con mapa de ADC";
+  const b = pos(S.bhigh);
+  if(b!==null) t += " y valor b alto de " + Math.round(b) + " s/mm²";
+  if(mp) t += ", además de DCE tras la administración intravenosa de " + (clean(S.gd) || "gadolinio");
+  t += ".";
+  if(S.antiesp) t += " Se administró antiespasmódico.";
+  return t;
+}
+function compText(){
+  if(S.comp==="sin") return "Sin estudios previos.";
+  if(S.comp==="previa") return "Se compara con RM previa" + (S.fprev ? " del " + fmtIso(S.fprev) : "") + ".";
+  return "";
+}
+function qualityText(E){
+  const parts = [];
+  if(E.pq!==null){
+    let t = "PI-QUAL v2 de " + E.pq + " (" + PQ_TEXT[E.pq] + "): T2 " + (S.qt2==="le2" ? "2/4 o menos" : S.qt2 + "/4") + ", DWI " + (S.qdwi==="le2" ? "2/4 o menos" : S.qdwi + "/4");
+    if(S.proto==="mp" && S.qdce) t += " y DCE " + S.qdce + "/2";
+    parts.push(t + ".");
+  }
+  if(S.artef.length) parts.push("Artefactos por " + joinY(S.artef.map(k=>ARTEF_TEXT[k])) + ".");
+  return parts.join(" ");
+}
+function volText(E){
+  const dims = [pos(S.ap), pos(S.tr), pos(S.cc)];
+  let t = "";
+  if(dims.every(x=>x!==null)) t = "Mide " + dims.map(fmt).join(" × ") + " mm (anteroposterior, transversal y longitudinal)";
+  if(E.vol!==null){
+    t += (t ? ", con volumen " : "Volumen ") + (E.volCalc ? "estimado de " : "medido por segmentación de ") + f1(E.vol) + " mL";
+    if(E.psad!==null) t += " y densidad de PSA de " + f2(E.psad) + " ng/mL/mL";
+  }
+  if(t) t += ".";
+  const ipp = pos(S.ipp);
+  if(ipp!==null) t += (t ? " " : "") + "Protrusión intravesical del lóbulo medio de " + fmt(ipp) + " mm.";
+  return t;
+}
+function measText(L){
+  const ds = [pos(L.d1), pos(L.d2), pos(L.d3)].filter(x=>x!==null);
+  if(!ds.length) return "";
+  let t = "Mide " + ds.map(fmt).join(" × ") + " mm" + (L.seq ? " en " + SEQ_TEXT[L.seq] : "") + ".";
+  const pv = pos(L.prev), m = maxSize(L);
+  if(S.comp==="previa" && pv!==null && m!==null){
+    const ch = Math.round((m - pv)/pv*100);
+    t += " Previamente medía " + fmt(pv) + " mm (diámetro mayor; cambio de " + (ch>0 ? "+" : "") + ch + " %).";
+  }
+  return t;
+}
+function epeText(L, g){
+  if(g===3) return "Extensión extraprostática franca. Grado EPE 3.";
+  const lcc = pos(L.lcc);
+  if(g===0 && lcc===null) return "Sin signos de extensión extraprostática.";
+  const t = [];
+  if(lcc!==null) t.push("contacto capsular de " + fmt(lcc) + " mm");
+  t.push(L.bulge ? "con abombamiento o irregularidad del contorno capsular" : "sin abombamiento ni irregularidad del contorno capsular");
+  return cap(t.join(", ")) + ". Grado EPE " + g + ".";
+}
+function nvbText(L){
+  const side = lesionSide(L);
+  const hz = "haz neurovascular" + (side==="D" ? " derecho" : side==="I" ? " izquierdo" : "");
+  if(L.nvb==="no"){ const d = pos(L.nvbd); return "Sin contacto con el " + hz + (d!==null ? " (distancia de " + fmt(d) + " mm)" : "") + "."; }
+  if(L.nvb==="contacto") return "Contacto con el " + hz + ".";
+  if(L.nvb==="afect") return "Afectación del " + hz + ".";
+  return "";
+}
+/* la puntuación 5 se describe con el criterio que la justifica */
+const STEM5 = {
+  t2:{pz:"foco circunscrito, homogéneo y moderadamente hipointenso", tz:"lesión lenticular o no circunscrita, homogénea y moderadamente hipointensa"},
+  dwi:"foco marcadamente hipointenso en el ADC y marcadamente hiperintenso en b alto"
+};
+function qual5(L){
+  const m = maxSize(L), big = m!==null && m>=15, br = !!L.breach;
+  if(big && br) return "de 15 mm o más y con extensión extraprostática definida";
+  if(big) return "de 15 mm o más";
+  if(br) return "con extensión extraprostática definida";
+  if(m!==null) return "con conducta invasiva definida";
+  return "de 15 mm o más, o con extensión extraprostática o conducta invasiva definida";
+}
+function lesionLabel(E, i){
+  return "Lesión " + (i+1) + (E.idx===i ? " (índice)" : "");
+}
+function lesionSentence(E, i){
+  const L = S.lesions[i], r = E.lesions[i];
+  const bits = [];
+  let loc;
+  if(L.sectors.length){
+    loc = cap(locPhrase(L.sectors));
+    const zs = new Set(L.sectors.filter(k=>!EXTRA[k]).map(k=>ZONE_OF[parseKey(k).sub]));
+    const ambiguous = zs.size>1 || zs.has("as") || zs.has("cz") || !zs.has(L.zone);
+    if(L.zone && ambiguous) loc += ", puntuada con criterios de la zona " + (L.zone==="pz" ? "periférica" : "transicional");
+  } else {
+    loc = L.zone ? "Zona " + (L.zone==="pz" ? "periférica" : "transicional") + ", sin sector especificado" : "Localización pendiente";
+  }
+  bits.push(loc + (clean(L.serie) ? " (" + clean(L.serie) + ")" : "") + ".");
+  const m = measText(L); if(m) bits.push(m);
+  const zt = L.zone==="tz" ? "tz" : "pz";
+  if(L.t2) bits.push("En T2, " + (L.t2==="5" ? STEM5.t2[zt] + ", " + qual5(L) : T2_TEXT[zt][L.t2]) + " (puntuación " + L.t2 + ").");
+  if(L.dwi==="X") bits.push("DWI no diagnóstica.");
+  else if(L.dwi) bits.push("En DWI, " + (L.dwi==="5" ? STEM5.dwi + ", " + qual5(L) : DWI_TEXT[L.dwi]) + " (puntuación " + L.dwi + ").");
+  if(S.proto==="mp" && L.dce) bits.push("DCE " + (L.dce==="pos" ? "positivo" : L.dce==="neg" ? "negativo" : "no diagnóstico") + ".");
+  bits.push(epeText(L, r.epe));
+  const nv = nvbText(L); if(nv) bits.push(nv);
+  if(L.eue) bits.push("Contacto con el esfínter uretral externo.");
+  if(clean(L.desc)) bits.push(cap(clean(L.desc)) + ".");
+  bits.push(r.noCat ? "Sin categoría PI-RADS (DWI y DCE no diagnósticos)." : r.cat ? "Categoría PI-RADS " + r.cat + "." : "Categoría pendiente.");
+  return bits.join(" ");
+}
+/* artículo según el primer sustantivo de la localización */
+function enLa(phrase){ return (/^(estroma|esfínter)/.test(phrase) ? "en el " : "en la ") + phrase; }
+function lesionImpression(E, i, lead){
+  const L = S.lesions[i], r = E.lesions[i];
+  const where = L.sectors.length ? locPhrase(L.sectors) : (L.zone==="tz" ? "zona transicional" : "zona periférica");
+  let t = (lead ? "" : "Lesión " + (i+1) + ": PI-RADS " + r.cat + " ") + enLa(where);
+  const m = maxSize(L);
+  if(m!==null) t += ", de " + fmt(m) + " mm";
+  if(r.epe===3) t += ", con extensión extraprostática franca";
+  else if(r.epe>0) t += ", con signos sugestivos de extensión extraprostática (grado EPE " + r.epe + ")";
+  return t;
+}
+function stagingItems(E){
+  const it = [];
+  const st = stageT(E, S);
+  const svT = {d:"invasión de la vesícula seminal derecha", i:"invasión de la vesícula seminal izquierda", bi:"invasión de ambas vesículas seminales"};
+  const local = [];
+  if(S.t4) local.push("invasión de estructuras vecinas" + (clean(S.t4desc) ? " (" + clean(S.t4desc) + ")" : ""));
+  if(S.sv && S.sv!=="no") local.push(svT[S.sv]);
+  if(S.indic==="estad" || S.indic==="av"){
+    let t = "Estadio local por RM: " + st;
+    if(local.length) t += " (" + joinY(local) + ")";
+    else if(st==="T3a") t += " (extensión extraprostática)";
+    else if(st==="T2") t += " (enfermedad confinada a la glándula)";
+    it.push(t + ".");
+  } else if(local.length){
+    it.push(cap(joinY(local)) + ".");
+  }
+  const sys = [];
+  if(S.ln==="si") sys.push("adenopatías pélvicas sospechosas" + (clean(S.lndesc) ? " (" + clean(S.lndesc) + ")" : ""));
+  if(S.bone==="si") sys.push("lesiones óseas sospechosas" + (clean(S.bonedesc) ? " (" + clean(S.bonedesc) + ")" : ""));
+  if(sys.length) it.push(cap(joinY(sys)) + ".");
+  return it;
+}
+function impressionItems(E){
+  const it = [];
+  if(E.noCat){
+    it.push("Sin categoría PI-RADS: DWI y DCE no diagnósticos; según PI-RADS v2.1 el estudio solo permite valorar la extensión extraprostática. Se sugiere repetir la difusión.");
+  } else if(E.cat===null){
+    return it;
+  } else {
+    let lead = "PI-RADS " + E.cat + " (" + MEANING[E.cat] + ")";
+    if(!S.lesions.length) lead += ": sin lesiones focales sospechosas.";
+    else if(E.idx!==null) lead += ": lesión índice (lesión " + (E.idx+1) + ") " + lesionImpression(E, E.idx, true) + ".";
+    else lead += ": sin lesiones focales de sospecha intermedia o alta.";
+    if(E.provisional) lead += " Categoría provisional: hay lesiones sin completar.";
+    it.push(lead);
+    E.lesions.forEach((r, i)=>{ if(i!==E.idx && r.cat!==null && r.cat>=3) it.push(lesionImpression(E, i, false) + "."); });
+  }
+  stagingItems(E).forEach(t=>it.push(t));
+  if(S.indic==="av" && S.precise){
+    it.push("PRECISE v2: " + PRECISE_LABEL[S.precise] + " (" + PRECISE_TEXT[S.precise] + ")" + (S.comp==="previa" && S.fprev ? ", en comparación con la RM del " + fmtIso(S.fprev) : "") + ".");
+  }
+  if(E.vol!==null) it.push("Volumen prostático de " + f1(E.vol) + " mL" + (E.psad!==null ? "; densidad de PSA de " + f2(E.psad) + " ng/mL/mL" : "") + ".");
+  if(E.pq===1) it.push("Calidad de imagen inadecuada (PI-QUAL v2: 1): la sensibilidad del estudio puede estar reducida; considerar repetir las secuencias no diagnósticas.");
+  if(E.anyDwiX && !E.noCat) it.push("DWI no diagnóstica: las categorías se asignaron con T2 y DCE.");
+  const adv = advice(E, S);
+  if(adv.long) it.push(adv.long);
+  return it;
+}
+
+/* la primera mención de cada abreviatura se expande una sola vez en todo el texto */
+const ABBR = [
+  [/(^|[^\w])RM\b/, "resonancia magnética (RM)", /magnética \(RM\)/],
+  [/(^|[^\w/])PSA\b/, "antígeno prostático específico (PSA)", /específico \(PSA\)/],
+  [/(^|[^\w])DWI\b/, "difusión (DWI)", /difusión \(DWI\)/],
+  [/(^|[^\w])ADC\b/, "coeficiente de difusión aparente (ADC)", /aparente \(ADC\)/],
+  [/(^|[^\w])DCE\b/, "estudio dinámico con contraste (DCE)", /contraste \(DCE\)/],
+  [/(^|[^\w])HPB\b/, "hiperplasia prostática benigna (HPB)", /benigna \(HPB\)/],
+  [/(^|[^\w])grado EPE\b/, "grado de extensión extraprostática (EPE)", /extraprostática \(EPE\)/],
+  [/(^|[^\w])PI-QUAL v2\b/, "PI-QUAL v2 (Prostate Imaging Quality, versión 2)", /Quality, versión 2\)/],
+  [/(^|[^\w])PRECISE v2\b/, "PRECISE v2 (Prostate Cancer Radiological Estimation of Change in Sequential Evaluation, versión 2)", /Evaluation, versión 2\)/]
+];
+function makeExpander(){
+  const done = ABBR.map(()=>false);
+  return s=>{
+    if(!s) return s;
+    ABBR.forEach((a, k)=>{
+      if(done[k]) return;
+      if(a[2].test(s)){ done[k] = true; return; }
+      const m = s.match(a[0]);
+      if(!m) return;
+      const start = m.index + (m[1] || "").length;
+      const before = s.slice(0, start);
+      const text = (/^\s*$/.test(before) || /[.!?:]\s+$/.test(before)) ? cap(a[1]) : a[1];
+      s = before + text + s.slice(m.index + m[0].length);
+      done[k] = true;
+    });
+    return s;
+  };
+}
+function buildReport(){
+  const E = evaluate(S);
+  const f = [];
+  f.push({h:"Indicación", t:indicationText()});
+  f.push({h:"Técnica", t:techText()});
+  const c = compText(); if(c) f.push({h:"Comparación", t:c});
+  const q = qualityText(E); if(q) f.push({h:"Calidad", t:q});
+  const v = volText(E); if(v) f.push({h:"Glándula prostática", t:v});
+  f.push({h:"Hemorragia", t:S.hemo==="si" ? "Focos de hemorragia posbiopsia" + (clean(S.hemodesc) ? " en " + clean(S.hemodesc) : "") + "." : "No se identifican focos de hemorragia."});
+  if(S.pzbg) f.push({h:"Zona periférica", t:PZBG_TEXT[S.pzbg]});
+  if(S.tzbg) f.push({h:"Zona transicional", t:TZBG_TEXT[S.tzbg]});
+  if(!S.lesions.length) f.push({h:"Lesiones", t:"No se identifican lesiones focales sospechosas."});
+  else f.push({h:"Lesiones", items:S.lesions.map((L, i)=>({label:lesionLabel(E, i), text:lesionSentence(E, i)}))});
+  const svT = {no:"Sin signos de invasión.", d:"Signos de invasión de la vesícula seminal derecha.", i:"Signos de invasión de la vesícula seminal izquierda.", bi:"Signos de invasión de ambas vesículas seminales."};
+  f.push({h:"Vesículas seminales", t:svT[S.sv || "no"]});
+  if(S.t4) f.push({h:"Estructuras vecinas", t:"Invasión" + (clean(S.t4desc) ? " de " + clean(S.t4desc) : " de estructuras vecinas") + "."});
+  f.push({h:"Ganglios linfáticos", t:S.ln==="si" ? "Adenopatías sospechosas" + (clean(S.lndesc) ? ": " + clean(S.lndesc) : "") + "." : "Sin adenopatías pélvicas sospechosas."});
+  f.push({h:"Huesos", t:S.bone==="si" ? "Lesiones sospechosas" + (clean(S.bonedesc) ? ": " + clean(S.bonedesc) : "") + "." : "Sin lesiones óseas sospechosas en el campo de visión."});
+  if(clean(S.other)) f.push({h:"Otros hallazgos", t:cap(clean(S.other)) + "."});
+  const x = makeExpander();
+  f.forEach(sec=>{ if(sec.t) sec.t = x(sec.t); if(sec.items) sec.items.forEach(i=>{ i.text = x(i.text); }); });
+  const imp = impressionItems(E).map(t=>x(t));
+  return {E:E, findings:f, impression:imp};
+}
+const PENDING_IMP = "Pendiente: elige el protocolo y completa las lesiones.";
+const TITLE = "Resonancia magnética de próstata";
+const META = "PI-RADS v2.1: Prostate Imaging Reporting and Data System (ACR, ESUR y AdMeTech Foundation, 2019). Turkbey B et al. Eur Urol 2019;76(3):340-351.";
+function codeString(E){
+  if(E.noCat) return "Sin categoría PI-RADS";
+  return E.cat!==null ? "PI-RADS " + E.cat : "";
+}
+function plainText(){
+  const R = buildReport();
+  let out = TITLE.toUpperCase() + "\n" + META + "\n\n";
+  out += "HALLAZGOS\n";
+  R.findings.forEach(sec=>{
+    if(sec.items){ out += sec.h + ":\n"; sec.items.forEach(i=>{ out += i.label + ". " + i.text + "\n"; }); }
+    else out += sec.h + ": " + sec.t + "\n";
+  });
+  out += "\nIMPRESIÓN\n";
+  out += R.impression.length ? R.impression.map((t, k)=>(k+1) + ". " + t).join("\n") + "\n" : PENDING_IMP + "\n";
+  if(S.images.length) out += "\n[Incluye " + S.images.length + " imagen(es) adjunta(s): descarga en PDF o Word para verlas.]\n";
+  return out;
+}
+
+/* ============================================================
+   Mapa de sectores (SVG)
+   ============================================================ */
+const RX = 84, RY = 62;
+const SLICE_DEF = [
+  {lvl:"b", s:1.00, tz:[0.55,0.12], name:"Base"},
+  {lvl:"m", s:0.93, tz:[0.52,0.12], name:"Glándula media"},
+  {lvl:"a", s:0.78, tz:[0.46,0.10], name:"Ápex"}
+];
+/* dos distribuciones: en una fila (pantallas anchas, PDF y Word) o en dos filas (teléfono) */
+const LAYOUTS = {
+  wide:{w:600, h:306, slices:[[104,158],[300,158],[496,158]], sv:[[72,50],[136,50]], svLab:[104,22], eue:[496,268], eueLab:[478,272,"end"]},
+  tall:{w:400, h:424, slices:[[106,150],[300,150],[150,326]], sv:[[74,46],[138,46]], svLab:[106,20], eue:[312,312], eueLab:[312,352,"middle"], apexUp:14}
+};
+/* ángulo desde anterior (0°) hacia la izquierda del paciente (derecha de la imagen) hasta posterior (180°) */
+const GEO = {EFMA:[0,32,"ring"], ZPa:[32,74,"ring"], ZPpl:[74,140,"ring"], ZPpm:[140,180,"ring"], ZTa:[0,90,"core"], ZTp:[90,180,"core"], ZC:[140,180,"inner"]};
+function rTZ(sl, th){ return sl.tz[0] + sl.tz[1]*Math.cos(Math.abs(th)*Math.PI/180); }
+function rMid(sl, th){ const a = rTZ(sl, th); return a + 0.48*(1 - a); }
+function P(sl, th, r){ const t = th*Math.PI/180; return [sl.cx + RX*sl.s*r*Math.sin(t), sl.cy - RY*sl.s*r*Math.cos(t)]; }
+function bandPath(sl, a1, a2, fin, fout){
+  const n = Math.max(3, Math.ceil(Math.abs(a2-a1)/4));
+  const pts = [];
+  for(let i=0;i<=n;i++){ const th = a1 + (a2-a1)*i/n; pts.push(P(sl, th, fout(th))); }
+  for(let i=n;i>=0;i--){ const th = a1 + (a2-a1)*i/n; pts.push(P(sl, th, fin(th))); }
+  return "M" + pts.map(p=>p[0].toFixed(1) + " " + p[1].toFixed(1)).join("L") + "Z";
+}
+function ellipsePath(cx, cy, rx, ry, rot){
+  const pts = [], c = Math.cos(rot*Math.PI/180), s = Math.sin(rot*Math.PI/180);
+  for(let i=0;i<36;i++){
+    const t = i/36*Math.PI*2, x = rx*Math.cos(t), y = ry*Math.sin(t);
+    pts.push([cx + x*c - y*s, cy + x*s + y*c]);
+  }
+  return "M" + pts.map(p=>p[0].toFixed(1) + " " + p[1].toFixed(1)).join("L") + "Z";
+}
+/* geometría completa de una distribución: sectores {key, d, c:[x,y], lvl} y rótulos */
+function geometry(name){
+  const lay = LAYOUTS[name];
+  const slices = SLICE_DEF.map((d, i)=>Object.assign({cx:lay.slices[i][0], cy:lay.slices[i][1]}, d));
+  const sectors = [];
+  slices.forEach(sl=>{
+    ["D","I"].forEach(side=>{
+      const sg = side==="D" ? -1 : 1;
+      Object.keys(GEO).forEach(code=>{
+        if(code==="ZC" && sl.lvl!=="b") return;
+        const g = GEO[code];
+        const a1 = g[0]*sg, a2 = g[1]*sg;
+        const one = ()=>1, zero = ()=>0, tz = th=>rTZ(sl, th), mid = th=>rMid(sl, th);
+        let fin, fout;
+        if(g[2]==="core"){ fin = zero; fout = tz; }
+        else if(g[2]==="inner"){ fin = tz; fout = mid; }
+        else { fin = (code==="ZPpm" && sl.lvl==="b") ? mid : tz; fout = one; }
+        const thm = (a1 + a2)/2, rm = (fin(thm) + fout(thm))/2;
+        sectors.push({key:sl.lvl + "-" + code + "-" + side, d:bandPath(sl, a1, a2, fin, fout), c:P(sl, thm, rm), lvl:sl.lvl});
+      });
+    });
+  });
+  sectors.push({key:"VS-D", d:ellipsePath(lay.sv[0][0], lay.sv[0][1], 31, 12, -16), c:lay.sv[0], lvl:"sv"});
+  sectors.push({key:"VS-I", d:ellipsePath(lay.sv[1][0], lay.sv[1][1], 31, 12, 16), c:lay.sv[1], lvl:"sv"});
+  sectors.push({key:"EUE", d:ellipsePath(lay.eue[0], lay.eue[1], 11, 11, 0), c:lay.eue, lvl:"eue"});
+  return {name:name, w:lay.w, h:lay.h, slices:slices, sectors:sectors, svLab:lay.svLab, eueLab:lay.eueLab, apexUp:lay.apexUp || 0};
+}
+const GEOM = {wide:geometry("wide"), tall:geometry("tall")};
+let G = GEOM.wide;
+const SECTOR_EL = new Map();
+function svgEl(tag, attrs, parent){
+  const el = document.createElementNS(NS, tag);
+  Object.keys(attrs).forEach(k=>el.setAttribute(k, attrs[k]));
+  if(parent) parent.appendChild(el);
+  return el;
+}
+function pickLayout(){
+  const w = $("map").parentElement.clientWidth;
+  return (w && w < 540) ? "tall" : "wide";
+}
+function buildMap(){
+  G = GEOM[pickLayout()];
+  const svg = $("map");
+  svg.setAttribute("viewBox", "0 0 " + G.w + " " + G.h);
+  svg.innerHTML = "";
+  SECTOR_EL.clear();
+  svgEl("text", {x:G.svLab[0], y:G.svLab[1], class:"slab"}, svg).textContent = "Vesículas seminales";
+  G.sectors.forEach(s=>{
+    const p = svgEl("path", {d:s.d, class:"sec", tabindex:"0", role:"button", "aria-pressed":"false", "data-key":s.key}, svg);
+    const label = cap(sectorLong(s.key));
+    p.setAttribute("aria-label", label);
+    svgEl("title", {}, p).textContent = label;
+    p.addEventListener("click", ()=>onSector(s.key));
+    p.addEventListener("keydown", e=>{ if(e.key==="Enter" || e.key===" "){ e.preventDefault(); onSector(s.key); } });
+    SECTOR_EL.set(s.key, p);
+  });
+  G.slices.forEach(sl=>{
+    const u = P(sl, 0, 0.06);
+    svgEl("circle", {cx:u[0], cy:u[1], r:3.4, class:"uret"}, svg);
+    svgEl("text", {x:sl.cx, y:sl.cy + RY + 30 - (sl.lvl==="a" ? G.apexUp : 0), class:"slab"}, svg).textContent = sl.name;
+    const dl = P(sl, -90, 1), il = P(sl, 90, 1);
+    svgEl("text", {x:dl[0] - 11, y:dl[1] + 4, class:"side"}, svg).textContent = "D";
+    svgEl("text", {x:il[0] + 11, y:il[1] + 4, class:"side"}, svg).textContent = "I";
+  });
+  const eueLab = svgEl("text", {x:G.eueLab[0], y:G.eueLab[1], class:"side"}, svg);
+  eueLab.setAttribute("style", "text-anchor:" + G.eueLab[2]);
+  eueLab.textContent = "Esfínter uretral externo";
+  svgEl("g", {id:"mk"}, svg);
+}
+/* cambia de distribución al girar el teléfono o redimensionar la ventana */
+let resizeT = null;
+window.addEventListener("resize", ()=>{
+  clearTimeout(resizeT);
+  resizeT = setTimeout(()=>{ if(pickLayout()!==G.name){ buildMap(); render(); } }, 150);
+});
+function lesionColor(r){ return r && r.cat ? CAT_HEX[r.cat] : "#9FB1B9"; }
+function markers(E, geo){
+  const out = [];
+  S.lesions.forEach((L, i)=>{
+    const by = {};
+    L.sectors.forEach(k=>{
+      const s = geo.sectors.find(x=>x.key===k); if(!s) return;
+      (by[s.lvl] || (by[s.lvl] = [])).push(s.c);
+    });
+    Object.keys(by).forEach(lv=>{
+      const pts = by[lv];
+      const x = pts.reduce((a,p)=>a + p[0], 0)/pts.length, y = pts.reduce((a,p)=>a + p[1], 0)/pts.length;
+      out.push({x:x, y:y, n:i+1, fill:lesionColor(E.lesions[i])});
+    });
+  });
+  return out;
+}
+function renderMap(E){
+  const owner = {};
+  S.lesions.forEach((L, i)=>{
+    const r = E.lesions[i], c = r && r.cat ? r.cat : 0;
+    L.sectors.forEach(k=>{ if(!owner[k] || owner[k].c < c) owner[k] = {c:c, r:r}; });
+  });
+  const act = LES(S.active);
+  SECTOR_EL.forEach((el, key)=>{
+    const o = owner[key];
+    el.style.fill = o ? lesionColor(o.r) : "";
+    el.classList.toggle("lit", !!o);
+    const on = !!(act && act.sectors.includes(key));
+    el.classList.toggle("on", on);
+    el.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  /* los sectores de la lesión activa se dibujan al final para que su borde quede visible */
+  if(act) act.sectors.forEach(k=>{ const el = SECTOR_EL.get(k); if(el) el.parentNode.insertBefore(el, $("mk")); });
+  const g = $("mk");
+  g.innerHTML = "";
+  markers(E, G).forEach(m=>{
+    const grp = svgEl("g", {class:"mk"}, g);
+    svgEl("circle", {cx:m.x, cy:m.y, r:10.5, fill:m.fill}, grp);
+    svgEl("text", {x:m.x, y:m.y + 4.2}, grp).textContent = String(m.n);
+  });
+  const n = S.lesions.length;
+  $("v-count").textContent = n ? n + (n===1 ? " lesión" : " lesiones") : "Sin lesiones";
+  $("v-hint").textContent = act
+    ? "Marcando la lesión " + (S.lesions.indexOf(act) + 1) + ": toca los sectores que ocupa"
+    : (n ? "Elige una lesión con «Marcar en el mapa»" : "Toca un sector para crear la lesión 1");
+  $("v-read").innerHTML = S.lesions.map((L, i)=>{
+    const r = E.lesions[i];
+    const c = r.noCat ? "sin categoría" : r.cat ? "PI-RADS " + r.cat : "pendiente";
+    return "<dt>Lesión " + (i+1) + (E.idx===i ? " (índice)" : "") + "</dt><dd>" + esc(c) + " · " + esc(L.sectors.length ? shortLoc(L.sectors) : "sin sectores") + "</dd>";
+  }).join("");
+  $("v-read").hidden = !n;
+}
+function inferZone(L){
+  if(L.zone) return;
+  const zs = new Set(L.sectors.filter(k=>!EXTRA[k]).map(k=>ZONE_OF[parseKey(k).sub]));
+  if(zs.size===1){
+    const z = Array.from(zs)[0];
+    if(z==="pz" || z==="tz") setZone(L, z);
+  }
+}
+/* secuencia de medición recomendada: ADC en la zona periférica, T2 en la transicional */
+const SEQ_DEF = {pz:"adc", tz:"t2"};
+function setZone(L, z){
+  const old = L.zone;
+  L.zone = z;
+  if(!L.seq || L.seq===SEQ_DEF[old]) L.seq = SEQ_DEF[z] || "";
+  buildT2Chips(L);
+}
+function onSector(key){
+  let L = LES(S.active);
+  if(!L){
+    if(S.lesions.length) { L = S.lesions[S.lesions.length-1]; S.active = L.id; }
+    else { L = addLesion(true); }
+  }
+  toggleIn(L.sectors, key, !L.sectors.includes(key));
+  inferZone(L);
+  render();
+}
+
+/* ============================================================
+   Chips
+   ============================================================ */
+function esc(s){ return String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+const SYNCS = new Map();
+function chipSet(hostId, name, options, type, getVal, onChange, allowEmpty){
+  const el = $(hostId);
+  el.innerHTML = "";
+  options.forEach((opt, i)=>{
+    const val = opt[0], label = opt[1], tag = opt[2];
+    const id = hostId + "-" + i;
+    const inp = document.createElement("input");
+    inp.type = type; inp.name = name; inp.id = id; inp.value = val;
+    const lab = document.createElement("label");
+    lab.htmlFor = id;
+    lab.innerHTML = "<span>" + esc(label) + "</span>" + (tag ? ' <span class="tag">' + esc(tag) + "</span>" : "");
+    if(type==="radio" && allowEmpty){
+      inp.addEventListener("click", ()=>{ if(getVal(val)){ onChange(val, false); render(); } });
+    }
+    inp.addEventListener("change", ()=>{ onChange(val, inp.checked); render(); });
+    el.appendChild(inp); el.appendChild(lab);
+  });
+  SYNCS.set(hostId, ()=>{ el.querySelectorAll("input").forEach(i=>{ i.checked = !!getVal(i.value); }); });
+}
+function buildChips(){
+  chipSet("f-indic", "indic", INDIC, "radio", v=>S.indic===v, (v,on)=>{ S.indic = on ? v : ""; }, true);
+  chipSet("f-proto", "proto", PROTO, "radio", v=>S.proto===v, (v,on)=>{ S.proto = on ? v : ""; }, true);
+  chipSet("f-campo", "campo", CAMPO, "radio", v=>S.campo===v, (v,on)=>{ S.campo = on ? v : ""; }, true);
+  chipSet("f-bobina", "bobina", BOBINA, "radio", v=>S.bobina===v, (v,on)=>{ S.bobina = on ? v : ""; }, true);
+  chipSet("f-qt2", "qt2", QSEQ, "radio", v=>S.qt2===v, (v,on)=>{ S.qt2 = on ? v : ""; }, true);
+  chipSet("f-qdwi", "qdwi", QSEQ, "radio", v=>S.qdwi===v, (v,on)=>{ S.qdwi = on ? v : ""; }, true);
+  chipSet("f-qdce", "qdce", QDCE, "radio", v=>S.qdce===v, (v,on)=>{ S.qdce = on ? v : ""; }, true);
+  chipSet("f-artef", "artef", ARTEF, "checkbox", v=>S.artef.includes(v), (v,on)=>toggleIn(S.artef, v, on));
+  chipSet("f-hemo", "hemo", HEMO, "radio", v=>S.hemo===v, (v,on)=>{ S.hemo = on ? v : "no"; });
+  chipSet("f-comp", "comp", COMP, "radio", v=>S.comp===v, (v,on)=>{ S.comp = on ? v : ""; }, true);
+  chipSet("f-precise", "precise", PRECISE, "radio", v=>S.precise===v, (v,on)=>{ S.precise = on ? v : ""; }, true);
+  chipSet("f-pzbg", "pzbg", PZBG, "radio", v=>S.pzbg===v, (v,on)=>{ S.pzbg = on ? v : ""; }, true);
+  chipSet("f-tzbg", "tzbg", TZBG, "radio", v=>S.tzbg===v, (v,on)=>{ S.tzbg = on ? v : ""; }, true);
+  chipSet("f-noles", "noles", NOLES, "radio", v=>String(S.noles ? S.noles : nolesDefault(S))===v, (v,on)=>{ S.noles = on ? v : ""; });
+  chipSet("f-sv", "sv", SV, "radio", v=>S.sv===v, (v,on)=>{ S.sv = on ? v : "no"; });
+  chipSet("f-ln", "ln", LN, "radio", v=>S.ln===v, (v,on)=>{ S.ln = on ? v : "no"; });
+  chipSet("f-bone", "bone", BONE, "radio", v=>S.bone===v, (v,on)=>{ S.bone = on ? v : "no"; });
+}
+
+/* ---------- tarjetas de lesiones ---------- */
+function lesCard(L, i){
+  const p = "l" + L.id + "-";
+  const div = document.createElement("div");
+  div.className = "nod"; div.id = "les-" + L.id;
+  div.innerHTML =
+    '<div class="nod-head"><span class="nod-n" id="' + p + 'n">Lesión ' + (i+1) + '</span><span class="idx" id="' + p + 'idx" hidden>Índice</span><span class="cat cnone" id="' + p + 'cat">—</span>'
+    + '<span class="nod-btns"><button type="button" class="nod-mark" id="' + p + 'mark" aria-pressed="false">Marcar en el mapa</button>'
+    + '<button type="button" class="nod-del" id="' + p + 'del">Quitar</button></span></div>'
+    + '<span class="sublabel">Zona de origen <span class="opt">(criterios de puntuación)</span></span><div class="chips small" id="' + p + 'zone"></div>'
+    + '<span class="sublabel">Sectores <span class="opt">(toca el mapa)</span></span><div class="stags" id="' + p + 'sect"></div>'
+    + '<div class="row spaced">'
+    + '<label class="sub half"><span>Diámetro mayor (mm)</span><input type="text" class="num" inputmode="decimal" autocomplete="off" id="' + p + 'd1" placeholder="12"></label>'
+    + '<label class="sub half"><span>Segundo eje (mm) <span class="opt">(opcional)</span></span><input type="text" class="num" inputmode="decimal" autocomplete="off" id="' + p + 'd2" placeholder="—"></label>'
+    + '<label class="sub half"><span>Tercer eje (mm) <span class="opt">(opcional)</span></span><input type="text" class="num" inputmode="decimal" autocomplete="off" id="' + p + 'd3" placeholder="—"></label>'
+    + '<label class="sub half" id="' + p + 'prev-w" hidden><span>Diámetro mayor previo (mm)</span><input type="text" class="num" inputmode="decimal" autocomplete="off" id="' + p + 'prev" placeholder="—"></label>'
+    + '</div>'
+    + '<span class="sublabel">Medida en</span><div class="chips small" id="' + p + 'seq"></div>'
+    + '<div class="row spaced"><label class="sub full"><span>Serie e imagen <span class="opt">(opcional)</span></span><input type="text" id="' + p + 'serie" autocomplete="off" placeholder="p. ej., serie 5, imagen 14"></label></div>'
+    + '<span class="sublabel">T2 <b id="' + p + 'domt2"></b></span><div class="chips small score" id="' + p + 't2"></div>'
+    + '<span class="sublabel">DWI: mapa de ADC e imagen de b alto <b id="' + p + 'domdwi"></b></span><div class="chips small score" id="' + p + 'dwi"></div>'
+    + '<div id="' + p + 'dce-w"><span class="sublabel">DCE <span class="opt" id="' + p + 'dcehint"></span></span><div class="chips small" id="' + p + 'dce"></div></div>'
+    + '<div class="readout" id="' + p + 'rule" hidden></div>'
+    + '<div class="note warn" id="' + p + 'notes" hidden></div>'
+    + '<span class="subhead">Margen prostático y estructuras vecinas</span>'
+    + '<div class="row spaced"><label class="sub half"><span>Contacto capsular (mm)</span><input type="text" class="num" inputmode="decimal" autocomplete="off" id="' + p + 'lcc" placeholder="—"></label></div>'
+    + '<label class="switch"><input type="checkbox" id="' + p + 'bulge"> Abombamiento o irregularidad del contorno capsular</label>'
+    + '<label class="switch"><input type="checkbox" id="' + p + 'breach"> Extensión extraprostática franca (ruptura capsular visible)</label>'
+    + '<div class="readout" id="' + p + 'epe"></div>'
+    + '<span class="sublabel">Haz neurovascular</span><div class="chips small" id="' + p + 'nvb"></div>'
+    + '<div class="row spaced" id="' + p + 'nvbd-w" hidden><label class="sub half"><span>Distancia al haz (mm) <span class="opt">(opcional)</span></span><input type="text" class="num" inputmode="decimal" autocomplete="off" id="' + p + 'nvbd" placeholder="—"></label></div>'
+    + '<label class="switch"><input type="checkbox" id="' + p + 'eue"> Contacto con el esfínter uretral externo</label>'
+    + '<div class="row spaced"><label class="sub full"><span>Comentario <span class="opt">(opcional)</span></span><input type="text" id="' + p + 'desc" autocomplete="off" placeholder="p. ej., en contacto con la uretra"></label></div>';
+  return div;
+}
+function buildT2Chips(L){
+  const p = "l" + L.id + "-";
+  if(!$(p + "t2")) return;
+  const id = L.id;
+  chipSet(p + "t2", p + "t2", L.zone==="tz" ? T2_TZ : T2_PZ, "radio", v=>{ const x = LES(id); return !!x && x.t2===v; }, (v,on)=>{ const x = LES(id); if(x) x.t2 = on ? v : ""; }, true);
+}
+function wireCard(L){
+  const id = L.id, p = "l" + id + "-";
+  const get = ()=>LES(id);
+  chipSet(p + "zone", p + "zone", ZONES, "radio", v=>{ const x = get(); return !!x && x.zone===v; }, (v,on)=>{ const x = get(); if(!x) return; setZone(x, on ? v : ""); }, true);
+  chipSet(p + "seq", p + "seq", SEQ, "radio", v=>{ const x = get(); return !!x && x.seq===v; }, (v,on)=>{ const x = get(); if(x) x.seq = on ? v : ""; }, true);
+  buildT2Chips(L);
+  chipSet(p + "dwi", p + "dwi", DWI, "radio", v=>{ const x = get(); return !!x && x.dwi===v; }, (v,on)=>{ const x = get(); if(x) x.dwi = on ? v : ""; }, true);
+  chipSet(p + "dce", p + "dce", DCE, "radio", v=>{ const x = get(); return !!x && x.dce===v; }, (v,on)=>{ const x = get(); if(x) x.dce = on ? v : ""; }, true);
+  chipSet(p + "nvb", p + "nvb", NVB, "radio", v=>{ const x = get(); return !!x && x.nvb===v; }, (v,on)=>{ const x = get(); if(x) x.nvb = on ? v : ""; }, true);
+  ["d1","d2","d3","prev","serie","lcc","nvbd","desc"].forEach(key=>{
+    const el = $(p + key);
+    el.value = L[key];
+    el.addEventListener("input", ()=>{ const x = get(); if(!x) return; x[key] = el.value; render(); });
+  });
+  ["bulge","breach","eue"].forEach(key=>{
+    const el = $(p + key);
+    el.checked = !!L[key];
+    el.addEventListener("change", ()=>{ const x = get(); if(!x) return; x[key] = el.checked; render(); });
+  });
+  $(p + "del").addEventListener("click", ()=>removeLesion(id));
+  $(p + "mark").addEventListener("click", ()=>{
+    S.active = S.active===id ? null : id;
+    render();
+    if(S.active===id) $("map").scrollIntoView({behavior:REDUCED ? "auto" : "smooth", block:"center"});
+  });
+  $(p + "sect").addEventListener("click", e=>{
+    const b = e.target.closest("button[data-key]");
+    if(!b) return;
+    const x = get(); if(!x) return;
+    toggleIn(x.sectors, b.getAttribute("data-key"), false);
+    render();
+  });
+}
+function buildLesions(){
+  Array.from(SYNCS.keys()).forEach(k=>{ if(/^l\d+-/.test(k)) SYNCS.delete(k); });
+  const host = $("les-list");
+  host.innerHTML = "";
+  S.lesions.forEach((L, i)=>{ host.appendChild(lesCard(L, i)); wireCard(L); });
+}
+function addLesion(silent){
+  if(S.lesions.length >= MAX_LES) return null;
+  const L = newLesion();
+  S.lesions.push(L);
+  S.active = L.id;
+  buildLesions();
+  if(!silent){
+    render();
+    const el = $("les-" + L.id);
+    if(el) el.scrollIntoView({behavior:REDUCED ? "auto" : "smooth", block:"start"});
+  }
+  return L;
+}
+function removeLesion(id){
+  S.lesions = S.lesions.filter(L=>L.id!==id);
+  if(S.active===id) S.active = S.lesions.length ? S.lesions[S.lesions.length-1].id : null;
+  buildLesions();
+  render();
+}
+function renderCards(E){
+  S.lesions.forEach((L, i)=>{
+    const p = "l" + L.id + "-", r = E.lesions[i];
+    const card = $("les-" + L.id); if(!card) return;
+    card.classList.toggle("active", S.active===L.id);
+    $(p + "n").textContent = "Lesión " + (i+1);
+    $(p + "idx").hidden = E.idx!==i;
+    const c = $(p + "cat");
+    c.className = "cat " + (r.cat ? "c" + r.cat : "cnone");
+    c.textContent = r.noCat ? "Sin cat." : r.cat ? "PI-RADS " + r.cat : "—";
+    const mk = $(p + "mark");
+    mk.setAttribute("aria-pressed", S.active===L.id ? "true" : "false");
+    mk.textContent = S.active===L.id ? "Marcando en el mapa" : "Marcar en el mapa";
+    $(p + "sect").innerHTML = L.sectors.length
+      ? L.sectors.slice().sort(sectorSort).map(k=>'<span class="stag">' + esc(sectorShort(k)) + '<button type="button" data-key="' + esc(k) + '" aria-label="Quitar ' + esc(sectorLong(k)) + '">×</button></span>').join("")
+      : '<span class="none">' + (S.active===L.id ? "Toca los sectores en el mapa." : "Pulsa «Marcar en el mapa» y toca los sectores.") + "</span>";
+    $(p + "prev-w").hidden = S.comp!=="previa";
+    $(p + "dce-w").hidden = S.proto!=="mp";
+    $(p + "dcehint").textContent = L.zone==="tz" ? "(no cambia la categoría en la zona transicional)" : L.zone==="pz" ? "(solo sube la DWI 3 a categoría 4)" : "";
+    $(p + "domt2").textContent = r.dom==="T2" ? "· dominante" : "";
+    $(p + "domdwi").textContent = r.dom==="DWI" ? "· dominante" : "";
+    const rule = $(p + "rule");
+    let rt = r.rule;
+    if(!S.proto) rt = "Elige el protocolo (multiparamétrica o biparamétrica) para calcular la categoría.";
+    else if(!rt && r.pending.length) rt = "Falta: " + joinY(r.pending) + ".";
+    rule.hidden = !rt;
+    rule.textContent = rt || "";
+    rule.className = "readout" + (r.cat && r.cat>=3 ? " hit" : "");
+    const nt = $(p + "notes");
+    nt.hidden = !r.notes.length;
+    nt.innerHTML = r.notes.map(n=>"<p>" + esc(n) + "</p>").join("");
+    const g = r.epe;
+    $(p + "epe").textContent = "Grado EPE " + g + ": " + (g===0 ? "sin signos de extensión extraprostática" : g===3 ? "extensión extraprostática franca" : "signos sugestivos de extensión extraprostática");
+    $(p + "epe").className = "readout" + (g>0 ? " hit" : "");
+    $(p + "nvbd-w").hidden = L.nvb!=="no";
+  });
+  $("btn-addles").disabled = S.lesions.length >= MAX_LES;
+  $("btn-addles").textContent = S.lesions.length >= MAX_LES ? "Máximo de 4 lesiones (PI-RADS)" : "+ Agregar lesión";
+  $("noles-field").hidden = S.lesions.length>0;
+}
+const SORT_LV = {b:0, m:1, a:2};
+function sectorSort(a, b){
+  const pa = parseKey(a), pb = parseKey(b);
+  if(pa.extra || pb.extra) return (pa.extra ? 1 : 0) - (pb.extra ? 1 : 0) || a.localeCompare(b);
+  return SORT_LV[pa.lvl]-SORT_LV[pb.lvl] || SUB_ORDER.indexOf(pa.sub)-SUB_ORDER.indexOf(pb.sub) || pa.side.localeCompare(pb.side);
+}
+
+/* ============================================================
+   Render
+   ============================================================ */
+let lastCode = null;
+function meaningText(E){
+  if(E.noCat) return "DWI y DCE no diagnósticos: estudio limitado a estadificación.";
+  if(E.cat===null) return "";
+  return cap(MEANING[E.cat]) + "." + (E.provisional ? " Provisional: completa las lesiones." : "");
+}
+function renderCodebox(E){
+  const host = $("out-code");
+  if(E.noCat){
+    host.innerHTML = '<span class="cb-nocat">Sin categoría PI-RADS</span>';
+  } else if(E.cat===null){
+    host.innerHTML = '<span class="cb-wait">' + (E.wait==="proto" ? "Elige el protocolo (multiparamétrica o biparamétrica) para empezar" : "Completa las puntuaciones de la lesión") + "</span>";
+  } else {
+    host.innerHTML = '<span class="pre">PI-RADS</span><button type="button" class="seg k' + E.cat + '" data-sec="sec-lesiones" title="Ir a las lesiones">' + E.cat + "</button>"
+      + (E.provisional ? '<span class="prov">provisional</span>' : "");
+  }
+  $("out-meaning").textContent = meaningText(E);
+  const adv = advice(E, S);
+  const idxVal = E.idx!==null ? "Lesión " + (E.idx+1) + (S.lesions[E.idx].sectors.length ? " · " + shortLoc(S.lesions[E.idx].sectors) : "")
+    : (E.cat!==null ? (S.lesions.length ? "Sin lesiones de categoría 3 o mayor" : "Sin lesiones focales") : "Pendiente");
+  const psadVal = E.psad!==null ? f2(E.psad) + " ng/mL/mL (" + BAND_TEXT[E.band].replace(/ \(.*\)$/, "") + ")"
+    : (E.vol===null && E.psa===null ? "Falta PSA y volumen" : E.vol===null ? "Falta el volumen" : "Falta el PSA");
+  const fourth = S.indic==="av"
+    ? ["PRECISE v2", S.precise ? PRECISE_LABEL[S.precise] + " · " + PRECISE_TEXT[S.precise].split(",")[0] : "Pendiente", !S.precise]
+    : (S.indic==="estad" || (E.cat!==null && E.cat>=4))
+      ? ["Estadio local por RM", E.cat!==null || E.noCat ? stageT(E, S) : "Pendiente", false]
+      : ["Calidad (PI-QUAL v2)", E.pq!==null ? E.pq + " · " + PQ_TEXT[E.pq] : "No evaluada", E.pq===null];
+  const parts = [
+    ["Lesión índice", idxVal, E.idx===null && E.cat===null],
+    ["Densidad de PSA", psadVal, E.psad===null],
+    ["Conducta sugerida", adv.short || "Pendiente", !adv.short],
+    fourth
+  ];
+  $("out-parts").innerHTML = parts.map(p=>'<div><dt>' + esc(p[0]) + '</dt><dd' + (p[2] ? ' class="dim"' : "") + ">" + esc(p[1]) + "</dd></div>").join("");
+  const cs = codeString(E);
+  $("cbar-code").textContent = cs || "PI-RADS pendiente";
+  if(cs !== lastCode){
+    $("sr-status").textContent = cs ? "Categoría actual: " + cs : "";
+    lastCode = cs;
+  }
+}
+function findingsHtml(R, itemStyle){
+  return R.findings.map(sec=>sec.items
+    ? "<p><b>" + esc(sec.h) + ".</b></p>" + (itemStyle ? "" : '<div class="rep-items">')
+      + sec.items.map(i=>"<p" + (itemStyle ? ' style="' + itemStyle + '"' : "") + "><b>" + esc(i.label) + ".</b> " + esc(i.text) + "</p>").join("")
+      + (itemStyle ? "" : "</div>")
+    : "<p><b>" + esc(sec.h) + ".</b> " + esc(sec.t) + "</p>").join("");
+}
+function impressionHtml(R){
+  return R.impression.length ? "<ol>" + R.impression.map(t=>"<li>" + esc(t) + "</li>").join("") + "</ol>" : "";
+}
+function renderReport(R){
+  $("out-find").innerHTML = '<section class="rep-sec"><h3>Hallazgos</h3>' + findingsHtml(R) + "</section>";
+  $("out-imp").innerHTML = '<section class="rep-sec imp"><h3>Impresión</h3>' + (R.impression.length
+    ? impressionHtml(R)
+    : '<p class="rep-empty">Elige el protocolo y completa las lesiones para generar la impresión.</p>') + "</section>";
+}
+function render(){
+  if(S.active!==null && !LES(S.active)) S.active = null;
+  SYNCS.forEach(fn=>fn());
+  $("bx-row").hidden = !S.indic || S.indic==="naive";
+  $("note-ari").hidden = !S.ari;
+  $("f-ari").checked = S.ari;
+  $("f-antiesp").checked = S.antiesp;
+  $("f-t4").checked = S.t4;
+  $("gd-wrap").hidden = S.proto!=="mp";
+  $("qdce-wrap").hidden = S.proto!=="mp";
+  const b = pos(S.bhigh);
+  $("note-b").hidden = !(b!==null && b<1400);
+  $("hemo-row").hidden = S.hemo!=="si";
+  $("note-hemo").hidden = S.hemo!=="si";
+  $("fprev-row").hidden = S.comp!=="previa";
+  $("precise-wrap").hidden = S.indic!=="av";
+  $("note-precise").hidden = !(S.indic==="av" && S.comp!=="previa");
+  $("t4-row").hidden = !S.t4;
+  $("ln-row").hidden = S.ln!=="si";
+  $("bone-row").hidden = S.bone!=="si";
+
+  const R = buildReport(), E = R.E;
+
+  const pq = $("calc-pq");
+  pq.hidden = E.pq===null;
+  if(E.pq!==null){ pq.textContent = "PI-QUAL v2: " + E.pq + " (" + PQ_TEXT[E.pq] + ")"; pq.className = "readout" + (E.pq===1 ? " hit" : ""); }
+  const pr = $("calc-precise");
+  pr.hidden = !S.precise;
+  if(S.precise) pr.textContent = "PRECISE v2 " + PRECISE_LABEL[S.precise] + ": " + PRECISE_TEXT[S.precise] + ".";
+  const cv = $("calc-vol");
+  cv.hidden = E.vol===null && E.psa===null;
+  if(!cv.hidden){
+    let t;
+    if(E.vol===null) t = "Escribe las tres medidas (o el volumen) para calcular el volumen y la densidad de PSA.";
+    else {
+      t = "Volumen " + (E.volCalc ? "estimado" : "medido") + ": " + f1(E.vol) + " mL";
+      if(E.psad!==null) t += " · Densidad de PSA: " + f2(E.psad) + " ng/mL/mL, " + BAND_TEXT[E.band];
+      else t += " · Escribe el PSA para obtener la densidad.";
+    }
+    cv.textContent = t;
+    cv.className = "readout" + (E.band==="ih" || E.band==="high" ? " hit" : "");
+  }
+
+  renderCards(E);
+  renderMap(E);
+  renderCodebox(E);
+  renderReport(R);
+  renderImages();
+}
+
+/* ============================================================
+   Imágenes adjuntas
+   ============================================================ */
+function renderImages(){
+  const host = $("out-images");
+  host.innerHTML = "";
+  S.images.forEach((im, i)=>{
+    const div = document.createElement("div");
+    div.className = "thumb";
+    div.innerHTML = '<img src="' + im.dataUrl + '" alt="' + esc(im.name) + '"><button type="button" aria-label="Quitar imagen">×</button>';
+    div.querySelector("button").addEventListener("click", ()=>{ S.images.splice(i,1); renderImages(); });
+    host.appendChild(div);
+  });
+}
+function addImageFiles(fileList){
+  Array.from(fileList).forEach(file=>{
+    if(!file.type.startsWith("image/")) return;
+    const reader = new FileReader();
+    reader.onload = ()=>{
+      const img = new Image();
+      img.onload = ()=>{
+        const maxDim = 1600;
+        let w = img.naturalWidth, h = img.naturalHeight;
+        if(w>maxDim || h>maxDim){ const sc = maxDim/Math.max(w,h); w = Math.round(w*sc); h = Math.round(h*sc); }
+        const cnv = document.createElement("canvas");
+        cnv.width = w; cnv.height = h;
+        cnv.getContext("2d").drawImage(img, 0, 0, w, h);
+        S.images = S.images.concat([{name:file.name, dataUrl:cnv.toDataURL("image/jpeg", 0.85), width:w, height:h}]);
+        renderImages();
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+/* ============================================================
+   Enlaces de entradas
+   ============================================================ */
+const BINDS = [["f-edad","edad"],["f-psa","psa"],["f-psafecha","psafecha"],["f-bx","bx"],["f-bhigh","bhigh"],["f-gd","gd"],["f-hemodesc","hemodesc"],
+  ["f-fprev","fprev"],["f-ap","ap"],["f-tr","tr"],["f-cc","cc"],["f-volmed","volmed"],["f-ipp","ipp"],["f-t4desc","t4desc"],["f-lndesc","lndesc"],
+  ["f-bonedesc","bonedesc"],["f-other","other"]];
+function bindAll(){
+  BINDS.forEach(([id,key])=>{
+    const el = $(id);
+    el.value = S[key];
+    el.addEventListener("input", ()=>{ S[key] = el.value; render(); });
+  });
+}
+$("f-ari").addEventListener("change", e=>{ S.ari = e.target.checked; render(); });
+$("f-antiesp").addEventListener("change", e=>{ S.antiesp = e.target.checked; render(); });
+$("f-t4").addEventListener("change", e=>{ S.t4 = e.target.checked; render(); });
+$("btn-addles").addEventListener("click", ()=>addLesion(false));
+
+$("out-code").addEventListener("click", e=>{
+  const b = e.target.closest("button[data-sec]");
+  if(!b) return;
+  $(b.getAttribute("data-sec")).scrollIntoView({behavior:REDUCED ? "auto" : "smooth", block:"start"});
+});
+
+/* barra fija en móvil: se oculta cuando el panel de resultado está a la vista */
+(function(){
+  const bar = $("codebar"), panel = $("panel");
+  $("cbar-go").addEventListener("click", ()=>panel.scrollIntoView({behavior:REDUCED ? "auto" : "smooth", block:"start"}));
+  if(!("IntersectionObserver" in window)) return;
+  new IntersectionObserver(entries=>{
+    entries.forEach(en=>bar.classList.toggle("away", en.isIntersecting));
+  }, {threshold:0.02}).observe(panel);
+})();
+
+/* ============================================================
+   Acciones
+   ============================================================ */
+function toast(msg){
+  const t = $("toast");
+  t.textContent = msg;
+  setTimeout(()=>{ if(t.textContent===msg) t.textContent = ""; }, 2600);
+}
+$("btn-copy").addEventListener("click", async ()=>{
+  const text = plainText();
+  try{
+    await navigator.clipboard.writeText(text);
+    toast("Texto copiado");
+  }catch(err){
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); toast("Texto copiado"); }
+    catch(e2){ toast("No se pudo copiar; selecciona el texto manualmente"); }
+    document.body.removeChild(ta);
+  }
+});
+$("btn-addimg").addEventListener("click", ()=>$("f-images").click());
+$("f-images").addEventListener("change", e=>{ addImageFiles(e.target.files); e.target.value = ""; });
+$("btn-print").addEventListener("click", ()=>window.print());
+$("btn-reset").addEventListener("click", ()=>{
+  if(!confirm("Se borrarán todos los datos capturados. ¿Continuar?")) return;
+  S = defaults();
+  BINDS.forEach(([id,key])=>{ $(id).value = S[key]; });
+  $("f-images").value = "";
+  buildLesions();
+  render();
+  toast("Formulario vacío");
+});
+
+/* ---------- mapa en canvas para PDF y Word ---------- */
+function drawMapCanvas(E){
+  const sc = 2, W = GEOM.wide;
+  const cnv = document.createElement("canvas");
+  cnv.width = W.w*sc; cnv.height = W.h*sc;
+  const ctx = cnv.getContext("2d");
+  ctx.scale(sc, sc);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillRect(0, 0, W.w, W.h);
+  const owner = {};
+  S.lesions.forEach((L, i)=>{
+    const r = E.lesions[i], c = r && r.cat ? r.cat : 0;
+    L.sectors.forEach(k=>{ if(!owner[k] || owner[k] < c) owner[k] = c; });
+  });
+  W.sectors.forEach(s=>{
+    const path = new Path2D(s.d);
+    const o = owner[s.key];
+    ctx.fillStyle = o===undefined ? "#EDF1F3" : (o ? CAT_LIGHT[o] : "#DCE3E6");
+    ctx.fill(path);
+    ctx.strokeStyle = "#9AA9B0"; ctx.lineWidth = 1;
+    ctx.stroke(path);
+  });
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#5F7079"; ctx.font = "600 12px Arial, Helvetica, sans-serif";
+  ctx.fillText("Vesículas seminales", 104, 22);
+  W.slices.forEach(sl=>{
+    ctx.fillText(sl.name, sl.cx, sl.cy + RY + 30);
+    const dl = P(sl, -90, 1), il = P(sl, 90, 1);
+    ctx.font = "11px Arial, Helvetica, sans-serif"; ctx.fillStyle = "#6F838C";
+    ctx.fillText("D", dl[0] - 11, dl[1] + 4); ctx.fillText("I", il[0] + 11, il[1] + 4);
+    ctx.font = "600 12px Arial, Helvetica, sans-serif"; ctx.fillStyle = "#5F7079";
+  });
+  ctx.textAlign = "right"; ctx.font = "11px Arial, Helvetica, sans-serif"; ctx.fillStyle = "#6F838C";
+  ctx.fillText("Esfínter uretral externo", 478, 272);
+  ctx.textAlign = "center";
+  markers(E, W).forEach(m=>{
+    ctx.beginPath(); ctx.arc(m.x, m.y, 10.5, 0, Math.PI*2);
+    ctx.fillStyle = m.fill; ctx.fill();
+    ctx.lineWidth = 1.6; ctx.strokeStyle = "#16232B"; ctx.stroke();
+    ctx.fillStyle = "#16232B"; ctx.font = "700 12px Arial, Helvetica, sans-serif";
+    ctx.fillText(String(m.n), m.x, m.y + 4.2);
+  });
+  return cnv;
+}
+
+/* ---------- PDF (jsPDF bajo demanda) ---------- */
+function loadScript(src){
+  return new Promise((resolve, reject)=>{
+    if(document.querySelector('script[data-src="' + src + '"]')){ resolve(); return; }
+    const s = document.createElement("script");
+    s.src = src; s.dataset.src = src;
+    s.onload = ()=>resolve();
+    s.onerror = ()=>reject(new Error("No se pudo cargar " + src));
+    document.head.appendChild(s);
+  });
+}
+async function ensureJsPDF(){
+  if(window.jspdf && window.jspdf.jsPDF) return;
+  await loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+}
+function exportFilename(ext, E){
+  if(E.noCat) return "PI-RADS_sin-categoria." + ext;
+  return "PI-RADS_" + (E.cat!==null ? E.cat : "pendiente") + "." + ext;
+}
+function pdfSafe(s){
+  return String(s).replace(/≥/g, ">=").replace(/≤/g, "<=").replace(/→/g, "->").replace(/−/g, "-").replace(/÷/g, "/")
+    .replace(/–/g, "-").replace(/—/g, "-").replace(/×/g, "x").replace(/³/g, "3").replace(/²/g, "2").replace(/·/g, "-").replace(/«|»/g, '"');
+}
+function hasMap(){ return S.lesions.some(L=>L.sectors.length); }
+async function downloadPDF(){
+  try{
+    toast("Generando PDF…");
+    await ensureJsPDF();
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({unit:"pt", format:"letter"});
+    const M = 54, W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight();
+    const TW = W - M*2;
+    let y = 56;
+    const need = h=>{ if(y + h > H - 50){ doc.addPage(); y = 56; } };
+    const lines = (txt, size, style, color)=>{
+      doc.setFont("helvetica", style); doc.setFontSize(size); doc.setTextColor(color[0], color[1], color[2]);
+      doc.splitTextToSize(pdfSafe(txt), TW).forEach(l=>{ need(size*1.35); doc.text(l, M, y); y += size*1.35; });
+    };
+    const indented = (txt, indent)=>{
+      doc.setFont("helvetica", "normal"); doc.setFontSize(10.5); doc.setTextColor(51,70,79);
+      const ls = doc.splitTextToSize(pdfSafe(txt), TW - indent);
+      need(Math.min(ls.length, 8)*10.5*1.35);
+      ls.forEach(l=>{ need(10.5*1.35); doc.text(l, M + indent, y); y += 10.5*1.35; });
+    };
+    const numbered = (n, txt)=>{
+      doc.setFont("helvetica", "normal"); doc.setFontSize(10.5); doc.setTextColor(22,35,43);
+      const ls = doc.splitTextToSize(pdfSafe(txt), TW - 16);
+      need(Math.min(ls.length, 8)*10.5*1.35);
+      ls.forEach((l, k)=>{ need(10.5*1.35); if(k===0) doc.text(n + ".", M, y); doc.text(l, M + 16, y); y += 10.5*1.35; });
+    };
+    const R = buildReport(), E = R.E;
+
+    lines(TITLE, 15, "bold", [22,35,43]);
+    y += 2;
+    lines(META, 9, "normal", [95,112,121]);
+    y += 14;
+
+    doc.setFont("courier", "bold"); doc.setFontSize(19); doc.setTextColor(22,35,43);
+    need(24); doc.text(pdfSafe(codeString(E) || "Categoría pendiente"), M, y); y += 18;
+    if(E.cat!==null || E.noCat){ lines(meaningText(E), 10.5, "normal", [51,70,79]); }
+    y += 8;
+
+    if(hasMap()){
+      const cnv = drawMapCanvas(E);
+      const dw = 330, dh = dw*cnv.height/cnv.width;
+      need(dh + 12);
+      doc.addImage(cnv.toDataURL("image/png"), "PNG", M, y, dw, dh, undefined, "FAST");
+      y += dh + 14;
+    }
+
+    lines("HALLAZGOS", 11, "bold", [22,35,43]); y += 2;
+    R.findings.forEach(sec=>{
+      if(sec.items){ need(10.5*1.35*3); lines(sec.h + ":", 10.5, "bold", [51,70,79]); sec.items.forEach(i=>{ indented(i.label + ". " + i.text, 12); y += 2; }); }
+      else lines(sec.h + ": " + sec.t, 10.5, "normal", [51,70,79]);
+      y += 4;
+    });
+    y += 6;
+    need(11*1.35 + 10.5*1.35*3);
+    lines("IMPRESIÓN", 11, "bold", [22,35,43]); y += 2;
+    if(R.impression.length) R.impression.forEach((t, k)=>{ numbered(k+1, t); y += 3; });
+    else lines(PENDING_IMP, 10.5, "normal", [22,35,43]);
+
+    if(S.images.length){
+      y += 12;
+      lines("Imágenes adjuntas", 11, "bold", [22,35,43]); y += 4;
+      const cols = 3, gap = 12;
+      const cellW = (TW - gap*(cols-1))/cols, cellH = cellW*0.75;
+      let col = 0;
+      S.images.forEach(im=>{
+        if(col===0) need(cellH + gap);
+        const x = M + col*(cellW + gap);
+        let w = cellW, h = cellW*(im.height/im.width);
+        if(h > cellH){ h = cellH; w = cellH*(im.width/im.height); }
+        doc.addImage(im.dataUrl, "JPEG", x, y, w, h);
+        col++;
+        if(col>=cols){ col = 0; y += cellH + gap; }
+      });
+      if(col!==0) y += cellH + gap;
+    }
+
+    doc.setFont("helvetica", "italic"); doc.setFontSize(8); doc.setTextColor(140,155,162);
+    const pages = doc.getNumberOfPages();
+    for(let p=1; p<=pages; p++){
+      doc.setPage(p);
+      doc.text(pdfSafe("Documento generado con PI-RADS v2.1 (ACR, ESUR y AdMeTech). Las recomendaciones no sustituyen el juicio clínico."), M, H - 28);
+    }
+    doc.save(exportFilename("pdf", E));
+    toast("PDF descargado");
+  }catch(err){
+    console.error(err);
+    toast("No se pudo generar el PDF");
+  }
+}
+
+/* ---------- Word (.doc compatible, sin dependencias) ---------- */
+const WH3 = "font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#16232B;margin:16pt 0 6pt;";
+function buildWordHtml(){
+  const R = buildReport(), E = R.E;
+  const code = esc(codeString(E) || "Categoría pendiente");
+  const mean = esc(meaningText(E));
+  let map = "";
+  if(hasMap()){
+    const cnv = drawMapCanvas(E), mw = 420, mh = Math.round(mw*cnv.height/cnv.width);
+    map = '<p><img src="' + cnv.toDataURL("image/png") + '" width="' + mw + '" height="' + mh + '" style="width:' + mw + 'px;height:' + mh + 'px"></p>';
+  }
+  const f = findingsHtml(R, "margin-left:14pt");
+  const imp = R.impression.length ? impressionHtml(R) : "<p>" + esc(PENDING_IMP) + "</p>";
+  let att = "";
+  if(S.images.length){
+    att = '<h3 style="' + WH3 + '">Imágenes adjuntas</h3>' + "<table style='width:100%;border-collapse:collapse;' cellpadding='4'><tr>"
+      + S.images.map(im=>{
+          const w = 160, h = Math.round(w*im.height/im.width);
+          return '<td style="text-align:center;vertical-align:top;"><img src="' + im.dataUrl + '" width="' + w + '" height="' + h + '" style="width:' + w + 'px;height:' + h + 'px;border:1px solid #C9D3D8;"><div style="font-size:9pt;color:#5F7079;margin-top:2px;">' + esc(im.name) + "</div></td>";
+        }).join("")
+      + "</tr></table>";
+  }
+  return "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>"
+    + '<head><meta charset="utf-8"><title>Informe PI-RADS</title>'
+    + "<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]-->"
+    + "<style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#16232B;}h1{font-size:15pt;margin-bottom:2pt;}h3{font-size:11pt;margin-top:16pt;}"
+    + ".meta{font-size:9pt;color:#5F7079;margin-bottom:12pt;}.code{font-family:'Courier New',monospace;font-size:15pt;font-weight:bold;margin:0 0 2pt;}"
+    + ".end{font-size:8pt;color:#8C9BA2;margin-top:20pt;font-style:italic;}</style></head><body>"
+    + '<h1 style="font-family:Calibri,Arial,sans-serif;font-size:15pt;color:#16232B;margin:0 0 2pt;">' + esc(TITLE) + "</h1>"
+    + '<p class="meta" style="font-size:9pt;color:#5F7079;margin:0 0 12pt;">' + esc(META) + "</p>"
+    + '<p class="code" style="font-family:\'Courier New\',monospace;font-size:15pt;font-weight:bold;margin:0 0 2pt;">' + code + "</p><p>" + mean + "</p>" + map
+    + '<h3 style="' + WH3 + '">Hallazgos</h3>' + f + '<h3 style="' + WH3 + '">Impresión</h3>' + imp + att
+    + '<p class="end" style="font-size:8pt;color:#8C9BA2;margin-top:20pt;font-style:italic;">Documento generado con PI-RADS v2.1 (ACR, ESUR y AdMeTech). Las recomendaciones no sustituyen el juicio clínico.</p>'
+    + "</body></html>";
+}
+function downloadWord(){
+  try{
+    const blob = new Blob(["﻿", buildWordHtml()], {type:"application/msword"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = exportFilename("doc", evaluate(S));
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(url), 3000);
+    toast("Word descargado");
+  }catch(err){
+    console.error(err);
+    toast("No se pudo generar el Word");
+  }
+}
+$("btn-pdf").addEventListener("click", downloadPDF);
+$("btn-word").addEventListener("click", downloadWord);
+
+/* ============================================================
+   Inicio
+   ============================================================ */
+bindAll();
+buildChips();
+buildMap();
+buildLesions();
+render();
+</script>
+</body>
+</html>

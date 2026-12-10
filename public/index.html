@@ -549,6 +549,7 @@ textarea:focus{border-color:var(--border-focus);box-shadow:0 0 0 3px rgba(10,123
 .hub-card:hover,.hub-card:focus-visible{border-color:var(--green);transform:translateY(-2px);box-shadow:var(--shadow-md)}
 .hub-card:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .hub-ico{font-size:30px;margin-bottom:10px}
+.hub-svg{display:block;width:1.2em;height:1.2em}
 .hub-name{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:6px}
 .hub-desc{font-size:13px;color:var(--ink-3);line-height:1.5}
 .hub-org-top{display:flex;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap}
@@ -783,6 +784,11 @@ textarea:focus{border-color:var(--border-focus);box-shadow:0 0 0 3px rgba(10,123
         <span class="hub-name">Pulmón</span>
         <span class="hub-desc">Tromboembolismo pulmonar (PE-RADS) y nódulos en el tamizaje de cáncer de pulmón (Lung-RADS).</span>
       </button>
+      <button type="button" class="hub-card" onclick="mostrarOrgano('prostata')">
+        <span class="hub-ico"><svg class="hub-svg" viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><ellipse cx="9.4" cy="7.4" rx="6.2" ry="3.1" transform="rotate(-22 9.4 7.4)" fill="#F2B8C0" stroke="#A9474F" stroke-width="1.1"/><ellipse cx="22.6" cy="7.4" rx="6.2" ry="3.1" transform="rotate(22 22.6 7.4)" fill="#F2B8C0" stroke="#A9474F" stroke-width="1.1"/><path d="M3.6 14C3.6 10.6 8 10 16 10C24 10 28.4 10.6 28.4 14C28.4 21.6 22.4 30.4 16 30.4C9.6 30.4 3.6 21.6 3.6 14Z" fill="#E98E9B" stroke="#A9474F" stroke-width="1.3"/><path d="M16 10.8V29.6" stroke="#B85C67" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="10" cy="15.6" rx="3" ry="1.9" fill="#FFFFFF" opacity=".5"/></svg></span>
+        <span class="hub-name">Próstata</span>
+        <span class="hub-desc">Resonancia magnética de próstata con PI-RADS v2.1, densidad de PSA y conducta sugerida.</span>
+      </button>
       <button type="button" class="hub-card" onclick="mostrarOrgano('otros')">
         <span class="hub-ico">🩻</span>
         <span class="hub-name">Otros órganos</span>
@@ -841,6 +847,19 @@ textarea:focus{border-color:var(--border-focus);box-shadow:0 0 0 3px rgba(10,123
         <span class="hub-ico">🫁</span>
         <span class="hub-name">Tamizaje de cáncer de pulmón <span style="white-space:nowrap">(Lung-RADS)</span></span>
         <span class="hub-desc">Categoría Lung-RADS v2022 en TC de baja dosis: nódulos, vía aérea y quistes atípicos, con correlación histopatológica, texto de informe y fecha del siguiente estudio.</span>
+      </button>
+      </div>
+    </div>
+    <div id="hubOrg-prostata" class="hub-org" style="display:none">
+      <div class="hub-org-top">
+        <button type="button" class="hub-back" onclick="volverHub()">← Volver</button>
+        <div class="hub-section-title">Próstata</div>
+      </div>
+      <div class="hub-grid">
+      <button type="button" class="hub-card" onclick="window.location.href='/pirads.html'">
+        <span class="hub-ico"><svg class="hub-svg" viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><ellipse cx="9.4" cy="7.4" rx="6.2" ry="3.1" transform="rotate(-22 9.4 7.4)" fill="#F2B8C0" stroke="#A9474F" stroke-width="1.1"/><ellipse cx="22.6" cy="7.4" rx="6.2" ry="3.1" transform="rotate(22 22.6 7.4)" fill="#F2B8C0" stroke="#A9474F" stroke-width="1.1"/><path d="M3.6 14C3.6 10.6 8 10 16 10C24 10 28.4 10.6 28.4 14C28.4 21.6 22.4 30.4 16 30.4C9.6 30.4 3.6 21.6 3.6 14Z" fill="#E98E9B" stroke="#A9474F" stroke-width="1.3"/><path d="M16 10.8V29.6" stroke="#B85C67" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="10" cy="15.6" rx="3" ry="1.9" fill="#FFFFFF" opacity=".5"/></svg></span>
+        <span class="hub-name">RM de próstata <span style="white-space:nowrap">(PI-RADS)</span></span>
+        <span class="hub-desc">Categoría PI-RADS v2.1 por lesión con mapa de sectores, densidad de PSA y conducta según la EAU 2026, extensión extraprostática, calidad PI-QUAL v2 y texto de informe.</span>
       </button>
       </div>
     </div>
